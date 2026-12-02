@@ -60,6 +60,22 @@ export function ZaiOrgLogo({ className = "w-9 h-9", size }: IconProps) {
 }
 
 /**
+ * Google Gemma 3 Logo using /gemma3.png
+ */
+export function GemmaLogo({ className = "", size = 38 }: IconProps) {
+  return (
+    <Image
+      src="/gemma3.png"
+      alt="Gemma 3"
+      width={size}
+      height={size}
+      className={`object-contain max-w-full max-h-full ${className}`}
+      priority
+    />
+  );
+}
+
+/**
  * Google Multi-color 'G' Logo
  */
 export function GoogleLogo({ className = "w-8 h-8", size }: IconProps) {

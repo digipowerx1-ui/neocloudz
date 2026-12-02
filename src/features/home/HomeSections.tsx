@@ -644,7 +644,7 @@ import {
   NvidiaLogo,
   ZaiOrgLogo,
   QwenLogo,
-  GoogleLogo,
+  GemmaLogo,
   MoonshotLogo,
 } from "@/features/token-factory/ModelIcons";
 
@@ -735,8 +735,8 @@ const AI_MODELS: AIModelCard[] = [
   {
     name: "Gemma 3 1B IT",
     provider: "Google",
-    icon: <GoogleLogo size={28} />,
-    iconBg: "linear-gradient(135deg, #1a1a2e, #16213e)",
+    icon: <GemmaLogo size={32} />,
+    iconBg: "linear-gradient(135deg, #ffffff, #eef4ff)",
     context: "32K",
     latency: "104 ms",
     quality: 9.4,

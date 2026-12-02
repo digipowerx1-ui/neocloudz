@@ -6,7 +6,7 @@ import {
   NvidiaLogo,
   ZaiOrgLogo,
   QwenLogo,
-  GoogleLogo,
+  GemmaLogo,
   MoonshotLogo,
 } from "./ModelIcons";
 
@@ -171,7 +171,7 @@ function renderProviderLogo(type: ModelItem["providerType"]) {
     case "zai-org":
       return <ZaiOrgLogo size={34} />;
     case "google":
-      return <GoogleLogo size={30} />;
+      return <GemmaLogo size={34} />;
     case "moonshot":
       return <MoonshotLogo size={34} />;
     default:
