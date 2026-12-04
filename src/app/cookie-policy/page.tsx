@@ -5,10 +5,10 @@ import "../legal.css";
 export const metadata: Metadata = {
   title: "Cookie Policy — NeoCloudz",
   description:
-    "How NeoCloudz uses cookies and similar technologies. Advertising cookies (LinkedIn Insight Tag) are set only if you accept them.",
+    "How NeoCloudz uses cookies and similar technologies. Analytics and advertising cookies (LinkedIn Insight Tag, Google Tag Manager, X pixel) are set only if you accept them.",
 };
 
-const LAST_UPDATED = "November 23, 2026";
+const LAST_UPDATED = "December 4, 2026";
 
 export default function CookiePolicyPage() {
   return (
@@ -27,9 +27,10 @@ export default function CookiePolicyPage() {
           <div className="legal-callout">
             <strong>In short:</strong> NeoCloudz sets no tracking or
             advertising cookies unless you click &ldquo;Accept&rdquo; in our
-            cookie notice. If you do, we load the LinkedIn Insight Tag to measure
-            our LinkedIn ad campaigns. Choose &ldquo;Necessary only&rdquo; and
-            it stays off. We never sell your browsing data.
+            cookie notice. If you do, we load the LinkedIn Insight Tag, Google
+            Tag Manager and the X (Twitter) pixel to measure site usage and our
+            ad campaigns.
+            Choose &ldquo;Necessary only&rdquo; and they stay off. We never sell your browsing data.
           </div>
         </section>
 
@@ -53,13 +54,11 @@ export default function CookiePolicyPage() {
           </p>
           <ul className="legal-list">
             <li>
-              We do <strong>not</strong> use analytics cookies (for example,
-              Google Analytics).
-            </li>
-            <li>
-              We use <strong>one</strong> advertising pixel, the LinkedIn
-              Insight Tag, and <strong>only</strong> if you click
-              &ldquo;Accept&rdquo; in our cookie notice (see section 4).
+              We use the LinkedIn Insight Tag, Google Tag Manager (which may
+              load Google analytics and advertising tags) and the X (Twitter)
+              pixel, and{" "}
+              <strong>only</strong> if you click &ldquo;Accept&rdquo; in our
+              cookie notice (see section 4).
             </li>
             <li>
               We do <strong>not</strong> require an account to browse the site,
@@ -84,7 +83,8 @@ export default function CookiePolicyPage() {
           <h2>4. Third-party services we rely on</h2>
           <p>
             Our website is delivered using a small number of third-party service
-            providers. Apart from LinkedIn, which runs only with your consent,
+            providers. Apart from LinkedIn, Google Tag Manager and X, which run only with
+            your consent,
             these providers do not place tracking cookies on your device through
             our site, but it&apos;s useful to know they are involved:
           </p>
@@ -123,6 +123,41 @@ export default function CookiePolicyPage() {
                 rel="noopener noreferrer"
               >
                 Cookie Policy
+              </a>
+              .
+            </li>
+            <li>
+              <strong>Analytics and advertising (Google Tag Manager).</strong>{" "}
+              Only if you click &ldquo;Accept,&rdquo; we load Google Tag
+              Manager, which may load Google tags (such as Google Analytics or
+              Google Ads). These can set cookies and collect data about your
+              visit (such as the pages you view, your IP address, and browser
+              details) so we can understand how the site is used and measure
+              our ad campaigns. Google handles this data under its own{" "}
+              <a
+                href="https://policies.google.com/technologies/cookies"
+                className="legal-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                cookie policy
+              </a>
+              .
+            </li>
+            <li>
+              <strong>Advertising (X pixel).</strong> Only if you click
+              &ldquo;Accept,&rdquo; we load the X (formerly Twitter) pixel. It
+              lets X set cookies and collect data about your visit (such as the
+              pages you view, your IP address, and browser details) so we can
+              measure conversions from our X ads. X handles this data under its
+              own{" "}
+              <a
+                href="https://help.x.com/en/rules-and-policies/x-cookies"
+                className="legal-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                cookie policy
               </a>
               .
             </li>

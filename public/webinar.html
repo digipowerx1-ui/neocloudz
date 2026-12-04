@@ -1659,7 +1659,7 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
     });
   })();
 </script>
-<!-- Cookie notice + LinkedIn Insight Tag. The tag loads only after "Accept".
+<!-- Cookie notice + LinkedIn Insight Tag + Google Tag Manager + X pixel. Tags load only after "Accept".
      Same storage key/format as the main site, so www.neocloudz.com/webinar shares
      the choice; webinar.neocloudz.com is a separate origin and asks once. -->
 <style>
@@ -1675,12 +1675,12 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
 @media (max-width:640px){.nc-cc{flex-direction:column;align-items:stretch}.nc-cc-actions button{flex:1}}
 </style>
 <div class="nc-cc" id="nc-cc" role="dialog" aria-live="polite" aria-label="Cookie notice" hidden>
-<p>We use strictly necessary storage to run this page. If you click Accept, we also load the LinkedIn Insight Tag, which sets advertising cookies to measure our LinkedIn campaigns. &ldquo;Necessary only&rdquo; keeps it off. Read our <a href="https://www.neocloudz.com/cookie-policy" target="_blank" rel="noopener noreferrer">Cookie Policy</a>.</p>
+<p>We use strictly necessary storage to run this page. If you click Accept, we also load the LinkedIn Insight Tag, Google Tag Manager and the X (Twitter) pixel, which set analytics and advertising cookies to measure site usage and our ad campaigns. &ldquo;Necessary only&rdquo; keeps it off. Read our <a href="https://www.neocloudz.com/cookie-policy" target="_blank" rel="noopener noreferrer">Cookie Policy</a>.</p>
 <div class="nc-cc-actions"><button type="button" data-v="rejected" aria-label="Accept necessary cookies only">Necessary only</button><button type="button" class="nc-cc-yes" data-v="accepted" aria-label="Accept all cookies">Accept</button></div>
 </div>
 <script>
 (function () {
-  var KEY = 'nc_cookie_consent_v2', box = document.getElementById('nc-cc'), stored = null;
+  var KEY = 'nc_cookie_consent_v3', box = document.getElementById('nc-cc'), stored = null;
   try { stored = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 
   function loadLinkedIn() {
@@ -1697,7 +1697,42 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
     s.parentNode.insertBefore(b, s);})(window.lintrk);
   }
 
-  if (stored && stored.value === 'accepted') loadLinkedIn();
+  function loadGTM() {
+    var g = document.createElement('script');
+    g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TM7DDQJ2';
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){window.dataLayer.push(arguments);};
+    window.gtag('js', new Date());
+  }
+
+  function loadX() {
+    !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+    },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+    a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+    twq('config', 'rlu4f');
+    twq('event', 'tw-rlu4f-rluhn', {
+      value: null,
+      contents: [
+        {
+          content_type: null,
+          content_id: null,
+          content_name: null,
+          content_price: null,
+          num_items: null,
+          content_group_id: null
+        }
+      ],
+      conversion_id: null,
+      email_address: null,
+      phone_number: null
+    });
+  }
+
+  function loadTags() { loadLinkedIn(); loadGTM(); loadX(); }
+
+  if (stored && stored.value === 'accepted') loadTags();
   else if (!stored) box.hidden = false;
 
   box.addEventListener('click', function (e) {
@@ -1705,7 +1740,7 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
     if (!v) return;
     try { localStorage.setItem(KEY, JSON.stringify({ value: v, ts: new Date().toISOString() })); } catch (err) {}
     box.hidden = true;
-    if (v === 'accepted') loadLinkedIn();
+    if (v === 'accepted') loadTags();
   });
 })();
 </script>

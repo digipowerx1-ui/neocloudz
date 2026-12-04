@@ -1,14 +1,16 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 
 // We deliberately persist the visitor's choice in localStorage rather than a
 // cookie, so declining keeps the site cookie-free. Marketing scripts (LinkedIn
-// Insight Tag) load only when this key says "accepted".
+// Insight Tag, Google Tag Manager, X pixel) load only when this key says "accepted".
 // v2: re-asks everyone after the LinkedIn tag was added (v1 banner said "no tracking").
-const CONSENT_KEY = "nc_cookie_consent_v2";
+// v3: re-asks everyone after Google Tag Manager and the X pixel were added.
+const CONSENT_KEY = "nc_cookie_consent_v3";
 
 type ConsentValue = "accepted" | "rejected";
 
@@ -66,6 +68,50 @@ function record(value: ConsentValue) {
   listeners.forEach((l) => l());
 }
 
+type Twq = ((...args: unknown[]) => void) & {
+  exe?: (...args: unknown[]) => void;
+  queue?: unknown[];
+  version?: string;
+};
+
+// X (Twitter) pixel base code plus the conversion event. The pixel ID (rlu4f)
+// comes from the event ID tw-rlu4f-rluhn. The base code only runs once; the
+// event fires again on every client-side page change.
+function loadXPixel() {
+  const w = window as unknown as { twq?: Twq };
+  if (!w.twq) {
+    // Same as X's base snippet: queue calls until uwt.js loads and takes over.
+    const twq: Twq = (...args: unknown[]) => {
+      if (typeof twq.exe === "function") twq.exe(...args);
+      else twq.queue!.push(args);
+    };
+    twq.version = "1.1";
+    twq.queue = [];
+    w.twq = twq;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://static.ads-twitter.com/uwt.js";
+    document.head.appendChild(script);
+    twq("config", "rlu4f");
+  }
+  w.twq!("event", "tw-rlu4f-rluhn", {
+    value: null,
+    contents: [
+      {
+        content_type: null,
+        content_id: null,
+        content_name: null,
+        content_price: null,
+        num_items: null,
+        content_group_id: null,
+      },
+    ],
+    conversion_id: null,
+    email_address: null,
+    phone_number: null,
+  });
+}
+
 export function CookieConsent() {
   const visible = useSyncExternalStore(
     subscribe,
@@ -78,6 +124,16 @@ export function CookieConsent() {
     getAccepted,
     getServerSnapshot
   );
+
+  const pathname = usePathname();
+  const lastTracked = useRef<string | null>(null);
+
+  // X conversion event: once per page, only after consent.
+  useEffect(() => {
+    if (!accepted || lastTracked.current === pathname) return;
+    lastTracked.current = pathname;
+    loadXPixel();
+  }, [accepted, pathname]);
 
   return (
     <>
@@ -98,6 +154,21 @@ b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
 s.parentNode.insertBefore(b, s);})(window.lintrk);
 `}</Script>
       )}
+      {/* Google Tag Manager — only loads after consent. */}
+      {accepted && (
+        <>
+          <Script
+            id="gtm-loader"
+            src="https://www.googletagmanager.com/gtm.js?id=GTM-TM7DDQJ2"
+            strategy="afterInteractive"
+          />
+          <Script id="gtm-init" strategy="afterInteractive">{`
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+`}</Script>
+        </>
+      )}
       {visible && (
         <div
           className="cookie-consent"
@@ -113,8 +184,9 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
               </div>
               <p>
                 We use strictly necessary storage to run this site. If you click
-                Accept, we also load the LinkedIn Insight Tag, which sets
-                advertising cookies to measure our LinkedIn campaigns.
+                Accept, we also load the LinkedIn Insight Tag, Google Tag
+                Manager and the X (Twitter) pixel, which set analytics and
+                advertising cookies to measure site usage and our ad campaigns.
                 &ldquo;Necessary only&rdquo; keeps it off. Read our{" "}
                 <Link href="/cookie-policy" className="cookie-consent-link">
                   Cookie Policy
