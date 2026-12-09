@@ -4,6 +4,8 @@ interface FooterLink {
   label: string;
   href: string;
   badge?: string;
+  /** Served by another Next.js app (multi-zone): needs a plain <a>, not <Link>. */
+  zone?: boolean;
 }
 
 interface FooterColumn {
@@ -40,6 +42,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "About NeoCloudz", href: "/about" },
       { label: "Contact Us", href: "/contact?source=footer&cta=contact" },
       { label: "Careers", href: "/career" },
+      { label: "Landing Page", href: "/landing-page", zone: true },
     ],
   },
   {
@@ -142,7 +145,7 @@ export function Footer() {
             <ul>
               {col.items.map((it) => (
                 <li key={it.label} className="site-footer-item">
-                  {it.href.startsWith("/") ? (
+                  {it.href.startsWith("/") && !it.zone ? (
                     <Link
                       href={it.href}
                       className="site-footer-link"

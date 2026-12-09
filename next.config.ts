@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const COMING_SOON_HOSTS = ["console.neocloudz.com", "api.neocloudz.com", "tokenfactory.neocloudz.com"];
 // ponytail: same trick for one-off static pages; add a line per subdomain
 const STATIC_HOSTS: Record<string, string> = { "webinar.neocloudz.com": "/webinar.html" };
+// /landing-page is a separate Next.js app (basePath "/landing-page") deployed on Vercel; proxy it (multi-zones)
+const LANDING_PAGE_ORIGIN = process.env.LANDING_PAGE_ORIGIN ?? "https://neo-wheat-iota.vercel.app";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.31.45"],
@@ -27,6 +29,8 @@ const nextConfig: NextConfig = {
       afterFiles: [
         { source: "/coming-soon", destination: "/coming-soon.html" },
         { source: "/webinar", destination: "/webinar.html" },
+        { source: "/landing-page", destination: `${LANDING_PAGE_ORIGIN}/landing-page` },
+        { source: "/landing-page/:path+", destination: `${LANDING_PAGE_ORIGIN}/landing-page/:path+` },
       ],
     };
   },
