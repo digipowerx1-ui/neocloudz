@@ -7,6 +7,7 @@ const PREFIX = "/landing-page";
 
 const REWRITE_TYPES = /text\/html|javascript|text\/css/;
 const PASS_HEADERS = ["content-type", "cache-control", "vary", "last-modified"];
+const TRACKING_SCRIPT = '<script src="/tracking/consent.js" async></script>';
 
 function rewriteBody(body: string, isHtml: boolean) {
   let out = body.replaceAll("/_next/", `${PREFIX}/_next/`);
@@ -16,6 +17,11 @@ function rewriteBody(body: string, isHtml: boolean) {
     // The same hrefs inside the embedded React payload (escaped JSON), which React re-applies after load.
     // Image "src" values there are next/image inputs resolved by its loader, so they stay as they are.
     out = out.replace(/(\\"href\\":\\")\/(?!\/|landing-page\/)/g, `$1${PREFIX}/`);
+    // The landing app ships its own X pixel (a next/script whose code sits in the React payload) that
+    // runs without consent; blank its code so X loads only via /tracking/consent.js, after "Accept".
+    out = out.replace(/(\\"children\\":\\")((?:(?!\\").)*?uwt\.js(?:(?!\\").)*?)(\\")/g, "$1$3");
+    // Cookie notice + tracking tags (Meta, LinkedIn, GTM, X), shared with the rest of the site's consent
+    out = out.replace("</body>", `${TRACKING_SCRIPT}</body>`);
   }
   return out;
 }
