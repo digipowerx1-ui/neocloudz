@@ -6,12 +6,13 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 
 // We deliberately persist the visitor's choice in localStorage rather than a
-// cookie, so declining keeps the site cookie-free. Marketing scripts (Meta Pixel,
-// LinkedIn Insight Tag, Google Tag Manager, X pixel) load only when this key says "accepted".
+// cookie, so the stored choice itself sets no cookie. Marketing scripts (Meta Pixel,
+// LinkedIn Insight Tag, Google Tag Manager, X pixel) load for every visitor on arrival
+// (opt-out): only a stored "rejected" ("Necessary only") keeps them off.
 // v2: re-asks everyone after the LinkedIn tag was added (v1 banner said "no tracking").
 // v3: re-asks everyone after Google Tag Manager and the X pixel were added.
 // v4: re-asks everyone after the Meta Pixel was put behind consent (v3 banner didn't name it).
-// public/webinar.html uses the same key and format: keep them in step.
+// public/webinar.html and public/tracking/consent.js use the same key and format: keep them in step.
 const CONSENT_KEY = "nc_cookie_consent_v4";
 
 const META_PIXEL_ID = "1017638521387635";
@@ -46,13 +47,13 @@ function getSnapshot(): boolean {
   }
 }
 
-// True only after the visitor clicked "Accept" — gates marketing scripts.
+// True unless the visitor chose "Necessary only" — gates marketing scripts.
 function getAccepted(): boolean {
   try {
     const raw = window.localStorage.getItem(CONSENT_KEY);
-    return raw !== null && JSON.parse(raw).value === "accepted";
+    return raw === null || JSON.parse(raw).value !== "rejected";
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -71,6 +72,20 @@ function record(value: ConsentValue) {
     /* no-op: choice simply won't persist if storage is blocked */
   }
   listeners.forEach((l) => l());
+}
+
+// On opt-out, delete the first-party cookies the tags set on this site (Meta _fbp/_fbc,
+// Google _ga*/_gid/_gcl*). Cookies on the platforms' own domains can't be removed from here.
+function clearTrackingCookies() {
+  const host = window.location.hostname;
+  const domains = ["", host, `.${host.replace(/^www\./, "")}`];
+  for (const pair of document.cookie.split(";")) {
+    const name = pair.split("=")[0].trim();
+    if (!/^(_fbp|_fbc|_ga|_gid|_gcl)/.test(name)) continue;
+    for (const d of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ""}`;
+    }
+  }
 }
 
 type Twq = ((...args: unknown[]) => void) & {
@@ -133,7 +148,7 @@ export function CookieConsent() {
   const pathname = usePathname();
   const lastTracked = useRef<string | null>(null);
 
-  // X conversion event: once per page, only after consent.
+  // X conversion event: once per page, unless the visitor opted out.
   useEffect(() => {
     if (!accepted || lastTracked.current === pathname) return;
     lastTracked.current = pathname;
@@ -142,8 +157,8 @@ export function CookieConsent() {
 
   return (
     <>
-      {/* Meta Pixel — only loads after consent; no <noscript> pixel, as without JS we
-          can't check consent. Sends the first PageView here; fbevents.js itself sends
+      {/* Meta Pixel — loads unless the visitor opted out; no <noscript> pixel, as without JS we
+          can't check the opt-out. Sends the first PageView here; fbevents.js itself sends
           one per client-side page change (history.pushState), so we don't add our own. */}
       {accepted && (
         <Script id="meta-pixel" strategy="afterInteractive">{`
@@ -159,8 +174,8 @@ fbq('init', '${META_PIXEL_ID}');
 fbq('track', 'PageView');
 `}</Script>
       )}
-      {/* LinkedIn Insight Tag — only loads after consent. The <noscript> pixel
-          is intentionally omitted: without JS we can't check consent. */}
+      {/* LinkedIn Insight Tag — loads unless the visitor opted out. The <noscript> pixel
+          is intentionally omitted: without JS we can't check the opt-out. */}
       {accepted && (
         <Script id="linkedin-insight" strategy="afterInteractive">{`
 _linkedin_partner_id = "10463508";
@@ -176,9 +191,9 @@ b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
 s.parentNode.insertBefore(b, s);})(window.lintrk);
 `}</Script>
       )}
-      {/* Google Tag Manager — only loads after consent. Google's standard snippet: the
+      {/* Google Tag Manager — loads unless the visitor opted out. Google's standard snippet: the
           'gtm.js' event it pushes is what fires the container's Page View triggers.
-          Consent Mode is set to granted first, since this only runs after "Accept". */}
+          Consent Mode is set to granted first, since this runs only when tracking is on. */}
       {accepted && (
         <Script id="gtm" strategy="afterInteractive">{`
 window.dataLayer = window.dataLayer || [];
@@ -205,11 +220,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 COOKIE_NOTICE
               </div>
               <p>
-                We use strictly necessary storage to run this site. If you click
-                Accept, we also load the Meta Pixel, LinkedIn Insight Tag, Google
-                Tag Manager and the X (Twitter) pixel, which set analytics and
+                This site uses the Meta Pixel, LinkedIn Insight Tag, Google Tag
+                Manager and the X (Twitter) pixel, which set analytics and
                 advertising cookies to measure site usage and our ad campaigns.
-                &ldquo;Necessary only&rdquo; keeps it off. Read our{" "}
+                Choose &ldquo;Necessary only&rdquo; to turn them off. Read our{" "}
                 <Link href="/cookie-policy" className="cookie-consent-link">
                   Cookie Policy
                 </Link>{" "}
@@ -221,7 +235,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 type="button"
                 className="cookie-consent-btn cookie-consent-btn-ghost"
                 aria-label="Accept necessary cookies only"
-                onClick={() => record("rejected")}
+                onClick={() => {
+                  record("rejected");
+                  clearTrackingCookies();
+                  // The tags already loaded on this page; reload so they stop right away
+                  window.location.reload();
+                }}
               >
                 Necessary only
               </button>

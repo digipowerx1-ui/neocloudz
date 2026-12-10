@@ -26,9 +26,10 @@ export default function PrivacyPolicyPage() {
         <section className="legal-section">
           <div className="legal-callout">
             <strong>In short:</strong> We collect only the information you give
-            us (mainly through our contact form) plus basic technical data
-            needed to run the site securely. We use tracking cookies only if you
-            accept them, and we never sell your personal information.
+            us (mainly through our contact form), basic technical data needed to
+            run the site securely, and data from analytics and advertising
+            cookies, which you can turn off. We never sell your personal
+            information.
           </div>
         </section>
 
@@ -58,9 +59,11 @@ export default function PrivacyPolicyPage() {
             When you visit the site, our hosting and infrastructure providers
             process limited technical data needed to deliver and secure the site,
             such as your IP address, browser type, and the pages you request.
-            If you click &ldquo;Accept&rdquo; in our cookie notice, Meta (through
-            its Pixel), LinkedIn (through its Insight Tag), Google (through Google Tag Manager) and X
-            (through its pixel) also collect data about your visit for analytics and advertising —
+            Unless you choose &ldquo;Necessary only&rdquo; in our cookie notice,
+            Meta (through its Pixel), LinkedIn (through its Insight Tag), Google
+            (through Google Tag Manager) and X (through its pixel) also collect
+            data about your visit, including on our landing pages, for analytics
+            and advertising —
             see our{" "}
             <Link href="/cookie-policy" className="legal-link">
               Cookie Policy
@@ -84,8 +87,8 @@ export default function PrivacyPolicyPage() {
           <p>
             We do not sell your personal information. We share it only as needed
             with trusted service providers who help us operate the site and
-            communicate with you, and, only if you accept cookies, with
-            Meta, LinkedIn, Google and X for analytics and advertising. These include:
+            communicate with you, and, unless you turn them off, with Meta,
+            LinkedIn, Google and X for analytics and advertising. These include:
           </p>
           <ul className="legal-list">
             <li>
@@ -101,26 +104,24 @@ export default function PrivacyPolicyPage() {
               on the site; your IP address is shared with Google to load them.
             </li>
             <li>
-              <strong>Advertising (Meta).</strong> Only if you accept cookies,
-              the Meta Pixel receives data about your visit (such as pages
+              <strong>Advertising (Meta).</strong> The Meta Pixel receives data about your visit (such as pages
               viewed, IP address, and browser details) to measure and target
               our Meta ads.
             </li>
             <li>
-              <strong>Advertising (LinkedIn).</strong> Only if you accept
-              cookies, LinkedIn&apos;s Insight Tag receives data about your
+              <strong>Advertising (LinkedIn).</strong> LinkedIn&apos;s Insight
+              Tag receives data about your
               visit (such as pages viewed, IP address, and browser details) to
               measure and target our LinkedIn ads.
             </li>
             <li>
-              <strong>Analytics and advertising (Google).</strong> Only if you
-              accept cookies, Google Tag Manager and the Google tags it loads
+              <strong>Analytics and advertising (Google).</strong> Google Tag
+              Manager and the Google tags it loads
               receive data about your visit (such as pages viewed, IP address,
               and browser details) to measure site usage and our ad campaigns.
             </li>
             <li>
-              <strong>Advertising (X).</strong> Only if you accept cookies, the
-              X pixel receives data about your visit (such as pages viewed, IP
+              <strong>Advertising (X).</strong> The X pixel receives data about your visit (such as pages viewed, IP
               address, and browser details) to measure our X ads.
             </li>
           </ul>
@@ -149,11 +150,11 @@ export default function PrivacyPolicyPage() {
             request a copy of it, and to object to or restrict certain
             processing. Residents of California and similar jurisdictions have the
             right to opt out of the &ldquo;sale&rdquo; or &ldquo;sharing&rdquo; of
-            personal information. We do not sell personal information. If you
-            accept cookies, data about your visit is shared with Meta, LinkedIn,
-            Google and X for analytics and advertising, which may count as &ldquo;sharing&rdquo; under
-            California law; choosing &ldquo;Necessary only&rdquo; in our cookie
-            notice keeps it off. To exercise any right, please{" "}
+            personal information. We do not sell personal information. Data
+            about your visit is shared with Meta, LinkedIn, Google and X for
+            analytics and advertising, which may count as &ldquo;sharing&rdquo;
+            under California law; choosing &ldquo;Necessary only&rdquo; in our
+            cookie notice turns it off. To exercise any right, please{" "}
             <Link href="/contact?source=privacy_policy&cta=contact" className="legal-link">
               contact us
             </Link>

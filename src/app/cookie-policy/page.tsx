@@ -5,7 +5,7 @@ import "../legal.css";
 export const metadata: Metadata = {
   title: "Cookie Policy — NeoCloudz",
   description:
-    "How NeoCloudz uses cookies and similar technologies. Analytics and advertising cookies (Meta Pixel, LinkedIn Insight Tag, Google Tag Manager, X pixel) are set only if you accept them.",
+    "How NeoCloudz uses cookies and similar technologies. Analytics and advertising cookies (Meta Pixel, LinkedIn Insight Tag, Google Tag Manager, X pixel) are set when you visit, and you can turn them off.",
 };
 
 const LAST_UPDATED = "December 10, 2026";
@@ -25,12 +25,12 @@ export default function CookiePolicyPage() {
 
         <section className="legal-section">
           <div className="legal-callout">
-            <strong>In short:</strong> NeoCloudz sets no tracking or
-            advertising cookies unless you click &ldquo;Accept&rdquo; in our
-            cookie notice. If you do, we load the Meta Pixel, LinkedIn Insight
-            Tag, Google Tag Manager and the X (Twitter) pixel to measure site usage and our
-            ad campaigns.
-            Choose &ldquo;Necessary only&rdquo; and they stay off. We never sell your browsing data.
+            <strong>In short:</strong> When you visit our website, including our
+            landing pages, we load the Meta Pixel, LinkedIn Insight Tag, Google
+            Tag Manager and the X (Twitter) pixel to measure site usage and our
+            ad campaigns. These set analytics and advertising cookies. Choose
+            &ldquo;Necessary only&rdquo; in our cookie notice and they stay off
+            from then on. We never sell your browsing data.
           </div>
         </section>
 
@@ -56,9 +56,8 @@ export default function CookiePolicyPage() {
             <li>
               We use the Meta Pixel, LinkedIn Insight Tag, Google Tag Manager (which may
               load Google analytics and advertising tags) and the X (Twitter)
-              pixel, and{" "}
-              <strong>only</strong> if you click &ldquo;Accept&rdquo; in our
-              cookie notice (see section 4).
+              pixel. They load when you visit, unless you choose &ldquo;Necessary
+              only&rdquo; in our cookie notice (see sections 4 and 6).
             </li>
             <li>
               We do <strong>not</strong> require an account to browse the site,
@@ -74,8 +73,8 @@ export default function CookiePolicyPage() {
             browser&apos;s <em>local storage</em> (not a cookie) so we
             don&apos;t show the notice again on every visit. This information
             stays on your device, is not sent to us or any third party, and is
-            used only to remember your preference. It is considered strictly
-            necessary and does not require consent.
+            used only to remember your preference, including a choice of
+            &ldquo;Necessary only&rdquo; on later visits.
           </p>
         </section>
 
@@ -83,9 +82,8 @@ export default function CookiePolicyPage() {
           <h2>4. Third-party services we rely on</h2>
           <p>
             Our website is delivered using a small number of third-party service
-            providers. Apart from Meta, LinkedIn, Google Tag Manager and X, which run only with
-            your consent,
-            these providers do not place tracking cookies on your device through
+            providers. Apart from Meta, LinkedIn, Google Tag Manager and X,
+            which run unless you choose &ldquo;Necessary only,&rdquo; these providers do not place tracking cookies on your device through
             our site, but it&apos;s useful to know they are involved:
           </p>
           <ul className="legal-list">
@@ -108,9 +106,8 @@ export default function CookiePolicyPage() {
               is shared with Google in order to deliver the fonts.
             </li>
             <li>
-              <strong>Advertising (Meta Pixel).</strong> Only if you click
-              &ldquo;Accept,&rdquo; we load the Meta (Facebook and Instagram)
-              Pixel. It lets Meta set cookies and collect data about your visit
+              <strong>Advertising (Meta Pixel).</strong> We load the Meta
+              (Facebook and Instagram) Pixel. It lets Meta set cookies and collect data about your visit
               (such as the pages you view, your IP address, and browser
               details) so we can measure conversions from our Meta ads and show
               our ads to people who have visited this site. Meta handles this
@@ -126,8 +123,8 @@ export default function CookiePolicyPage() {
               .
             </li>
             <li>
-              <strong>Advertising (LinkedIn Insight Tag).</strong> Only if you
-              click &ldquo;Accept,&rdquo; we load LinkedIn&apos;s Insight Tag.
+              <strong>Advertising (LinkedIn Insight Tag).</strong> We load
+              LinkedIn&apos;s Insight Tag.
               It lets LinkedIn set cookies and collect data about your visit
               (such as the pages you view, your IP address, and browser
               details) so we can measure conversions from our LinkedIn ads, see
@@ -146,8 +143,7 @@ export default function CookiePolicyPage() {
             </li>
             <li>
               <strong>Analytics and advertising (Google Tag Manager).</strong>{" "}
-              Only if you click &ldquo;Accept,&rdquo; we load Google Tag
-              Manager, which may load Google tags (such as Google Analytics or
+              We load Google Tag Manager, which may load Google tags (such as Google Analytics or
               Google Ads). These can set cookies and collect data about your
               visit (such as the pages you view, your IP address, and browser
               details) so we can understand how the site is used and measure
@@ -163,8 +159,8 @@ export default function CookiePolicyPage() {
               .
             </li>
             <li>
-              <strong>Advertising (X pixel).</strong> Only if you click
-              &ldquo;Accept,&rdquo; we load the X (formerly Twitter) pixel. It
+              <strong>Advertising (X pixel).</strong> We load the X (formerly
+              Twitter) pixel. It
               lets X set cookies and collect data about your visit (such as the
               pages you view, your IP address, and browser details) so we can
               measure conversions from our X ads. X handles this data under its
@@ -195,10 +191,11 @@ export default function CookiePolicyPage() {
         <section className="legal-section">
           <h2>6. Managing cookies</h2>
           <p>
-            Advertising cookies stay off unless you click &ldquo;Accept.&rdquo;
-            To change your choice later, clear this site&apos;s data in your
-            browser settings; the notice will appear again on your next visit
-            and you can pick &ldquo;Necessary only.&rdquo; You can also control
+            Analytics and advertising cookies are on by default. To turn them
+            off, choose &ldquo;Necessary only&rdquo; in our cookie notice; this
+            also applies to our landing pages. If you already closed the
+            notice, clear this site&apos;s data in your browser settings and it
+            will appear again on your next visit. You can also control
             or block cookies and local storage at any time through your
             browser&apos;s settings.
           </p>
@@ -208,8 +205,7 @@ export default function CookiePolicyPage() {
           <h2>7. Changes to this policy</h2>
           <p>
             If we add other cookies or tracking tools in the future, we will
-            update this policy and ask for your consent before any
-            non-essential cookies are set. Please check this page
+            update this policy. Please check this page
             periodically for updates.
           </p>
         </section>

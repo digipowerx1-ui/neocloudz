@@ -30,7 +30,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        {/* Tracking (Meta, LinkedIn, GTM, X) loads from CookieConsent, only after "Accept". */}
+        {/* Tracking (Meta, LinkedIn, GTM, X) loads from CookieConsent, unless the visitor chose "Necessary only". */}
         <Header />
         <ThemeShell>{children}</ThemeShell>
         <Footer />

@@ -1,6 +1,6 @@
 // Conversion events for the marketing tags in components/layout/CookieConsent.tsx.
-// Those tags (and window.fbq / window.dataLayer) exist only after the visitor clicked
-// "Accept", so without consent every call here is a no-op and nothing is sent.
+// Those tags (and window.fbq / window.dataLayer) exist unless the visitor chose
+// "Necessary only"; then every call here is a no-op and nothing is sent.
 
 type TrackingWindow = Window & {
   fbq?: (...args: unknown[]) => void;
