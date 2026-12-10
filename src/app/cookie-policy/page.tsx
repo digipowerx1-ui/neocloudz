@@ -5,10 +5,10 @@ import "../legal.css";
 export const metadata: Metadata = {
   title: "Cookie Policy — NeoCloudz",
   description:
-    "How NeoCloudz uses cookies and similar technologies. Analytics and advertising cookies (LinkedIn Insight Tag, Google Tag Manager, X pixel) are set only if you accept them.",
+    "How NeoCloudz uses cookies and similar technologies. Analytics and advertising cookies (Meta Pixel, LinkedIn Insight Tag, Google Tag Manager, X pixel) are set only if you accept them.",
 };
 
-const LAST_UPDATED = "December 4, 2026";
+const LAST_UPDATED = "December 10, 2026";
 
 export default function CookiePolicyPage() {
   return (
@@ -27,8 +27,8 @@ export default function CookiePolicyPage() {
           <div className="legal-callout">
             <strong>In short:</strong> NeoCloudz sets no tracking or
             advertising cookies unless you click &ldquo;Accept&rdquo; in our
-            cookie notice. If you do, we load the LinkedIn Insight Tag, Google
-            Tag Manager and the X (Twitter) pixel to measure site usage and our
+            cookie notice. If you do, we load the Meta Pixel, LinkedIn Insight
+            Tag, Google Tag Manager and the X (Twitter) pixel to measure site usage and our
             ad campaigns.
             Choose &ldquo;Necessary only&rdquo; and they stay off. We never sell your browsing data.
           </div>
@@ -54,7 +54,7 @@ export default function CookiePolicyPage() {
           </p>
           <ul className="legal-list">
             <li>
-              We use the LinkedIn Insight Tag, Google Tag Manager (which may
+              We use the Meta Pixel, LinkedIn Insight Tag, Google Tag Manager (which may
               load Google analytics and advertising tags) and the X (Twitter)
               pixel, and{" "}
               <strong>only</strong> if you click &ldquo;Accept&rdquo; in our
@@ -83,7 +83,7 @@ export default function CookiePolicyPage() {
           <h2>4. Third-party services we rely on</h2>
           <p>
             Our website is delivered using a small number of third-party service
-            providers. Apart from LinkedIn, Google Tag Manager and X, which run only with
+            providers. Apart from Meta, LinkedIn, Google Tag Manager and X, which run only with
             your consent,
             these providers do not place tracking cookies on your device through
             our site, but it&apos;s useful to know they are involved:
@@ -106,6 +106,24 @@ export default function CookiePolicyPage() {
               <strong>Fonts (Google Fonts).</strong> We load typefaces from
               Google Fonts. This does not set cookies, although your IP address
               is shared with Google in order to deliver the fonts.
+            </li>
+            <li>
+              <strong>Advertising (Meta Pixel).</strong> Only if you click
+              &ldquo;Accept,&rdquo; we load the Meta (Facebook and Instagram)
+              Pixel. It lets Meta set cookies and collect data about your visit
+              (such as the pages you view, your IP address, and browser
+              details) so we can measure conversions from our Meta ads and show
+              our ads to people who have visited this site. Meta handles this
+              data under its own{" "}
+              <a
+                href="https://www.facebook.com/privacy/policies/cookies/"
+                className="legal-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                cookie policy
+              </a>
+              .
             </li>
             <li>
               <strong>Advertising (LinkedIn Insight Tag).</strong> Only if you

@@ -10,6 +10,7 @@ import {
   EndpointPreference,
   BudgetRange,
 } from "@/services/api/contact";
+import { trackLead } from "@/lib/tracking";
 
 const INTEREST_OPTIONS = [
   { value: "on_demand_gpus", label: "On-Demand GPUs" },
@@ -463,6 +464,7 @@ function ContactFormInner() {
       await sendContactMessage(payload);
 
       setTicketId(generateTicketId());
+      trackLead(payload.requestType ?? "contact");
       if (submitRef.current) fireParticles(submitRef.current);
       setStatus("success");
     } catch (err) {

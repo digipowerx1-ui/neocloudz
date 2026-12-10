@@ -6,11 +6,16 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 
 // We deliberately persist the visitor's choice in localStorage rather than a
-// cookie, so declining keeps the site cookie-free. Marketing scripts (LinkedIn
-// Insight Tag, Google Tag Manager, X pixel) load only when this key says "accepted".
+// cookie, so declining keeps the site cookie-free. Marketing scripts (Meta Pixel,
+// LinkedIn Insight Tag, Google Tag Manager, X pixel) load only when this key says "accepted".
 // v2: re-asks everyone after the LinkedIn tag was added (v1 banner said "no tracking").
 // v3: re-asks everyone after Google Tag Manager and the X pixel were added.
-const CONSENT_KEY = "nc_cookie_consent_v3";
+// v4: re-asks everyone after the Meta Pixel was put behind consent (v3 banner didn't name it).
+// public/webinar.html uses the same key and format: keep them in step.
+const CONSENT_KEY = "nc_cookie_consent_v4";
+
+const META_PIXEL_ID = "1017638521387635";
+const GTM_ID = "GTM-5M7F33W9";
 
 type ConsentValue = "accepted" | "rejected";
 
@@ -137,6 +142,23 @@ export function CookieConsent() {
 
   return (
     <>
+      {/* Meta Pixel — only loads after consent; no <noscript> pixel, as without JS we
+          can't check consent. Sends the first PageView here; fbevents.js itself sends
+          one per client-side page change (history.pushState), so we don't add our own. */}
+      {accepted && (
+        <Script id="meta-pixel" strategy="afterInteractive">{`
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${META_PIXEL_ID}');
+fbq('track', 'PageView');
+`}</Script>
+      )}
       {/* LinkedIn Insight Tag — only loads after consent. The <noscript> pixel
           is intentionally omitted: without JS we can't check consent. */}
       {accepted && (
@@ -154,20 +176,20 @@ b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
 s.parentNode.insertBefore(b, s);})(window.lintrk);
 `}</Script>
       )}
-      {/* Google Tag Manager — only loads after consent. */}
+      {/* Google Tag Manager — only loads after consent. Google's standard snippet: the
+          'gtm.js' event it pushes is what fires the container's Page View triggers.
+          Consent Mode is set to granted first, since this only runs after "Accept". */}
       {accepted && (
-        <>
-          <Script
-            id="gtm-loader"
-            src="https://www.googletagmanager.com/gtm.js?id=GTM-5M7F33W9"
-            strategy="afterInteractive"
-          />
-          <Script id="gtm-init" strategy="afterInteractive">{`
+        <Script id="gtm" strategy="afterInteractive">{`
 window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
+window.gtag = window.gtag || function(){dataLayer.push(arguments);};
+gtag('consent', 'default', {ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted'});
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');
 `}</Script>
-        </>
       )}
       {visible && (
         <div
@@ -184,8 +206,8 @@ gtag('js', new Date());
               </div>
               <p>
                 We use strictly necessary storage to run this site. If you click
-                Accept, we also load the LinkedIn Insight Tag, Google Tag
-                Manager and the X (Twitter) pixel, which set analytics and
+                Accept, we also load the Meta Pixel, LinkedIn Insight Tag, Google
+                Tag Manager and the X (Twitter) pixel, which set analytics and
                 advertising cookies to measure site usage and our ad campaigns.
                 &ldquo;Necessary only&rdquo; keeps it off. Read our{" "}
                 <Link href="/cookie-policy" className="cookie-consent-link">

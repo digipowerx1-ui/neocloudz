@@ -1635,6 +1635,9 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
       }).then(function (res) {
         if (!res.ok) throw new Error('Registration failed: ' + res.status);
         showSuccess();
+        // Conversion; fbq / dataLayer exist only after "Accept", so this is a no-op without consent
+        if (window.fbq) window.fbq('track', 'CompleteRegistration', { content_name: 'webinar' });
+        if (window.dataLayer) window.dataLayer.push({ event: 'sign_up', method: 'webinar' });
       }).catch(function (err) {
         if (window.console) console.error('Webinar registration failed', err);
         setBtn(btn, IDLE_LABEL, false);
@@ -1659,7 +1662,7 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
     });
   })();
 </script>
-<!-- Cookie notice + LinkedIn Insight Tag + Google Tag Manager + X pixel. Tags load only after "Accept".
+<!-- Cookie notice + Meta Pixel + LinkedIn Insight Tag + Google Tag Manager + X pixel. Tags load only after "Accept".
      Same storage key/format as the main site, so www.neocloudz.com/webinar shares
      the choice; webinar.neocloudz.com is a separate origin and asks once. -->
 <style>
@@ -1675,13 +1678,26 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
 @media (max-width:640px){.nc-cc{flex-direction:column;align-items:stretch}.nc-cc-actions button{flex:1}}
 </style>
 <div class="nc-cc" id="nc-cc" role="dialog" aria-live="polite" aria-label="Cookie notice" hidden>
-<p>We use strictly necessary storage to run this page. If you click Accept, we also load the LinkedIn Insight Tag, Google Tag Manager and the X (Twitter) pixel, which set analytics and advertising cookies to measure site usage and our ad campaigns. &ldquo;Necessary only&rdquo; keeps it off. Read our <a href="https://www.neocloudz.com/cookie-policy" target="_blank" rel="noopener noreferrer">Cookie Policy</a>.</p>
+<p>We use strictly necessary storage to run this page. If you click Accept, we also load the Meta Pixel, LinkedIn Insight Tag, Google Tag Manager and the X (Twitter) pixel, which set analytics and advertising cookies to measure site usage and our ad campaigns. &ldquo;Necessary only&rdquo; keeps it off. Read our <a href="https://www.neocloudz.com/cookie-policy" target="_blank" rel="noopener noreferrer">Cookie Policy</a>.</p>
 <div class="nc-cc-actions"><button type="button" data-v="rejected" aria-label="Accept necessary cookies only">Necessary only</button><button type="button" class="nc-cc-yes" data-v="accepted" aria-label="Accept all cookies">Accept</button></div>
 </div>
 <script>
 (function () {
-  var KEY = 'nc_cookie_consent_v3', box = document.getElementById('nc-cc'), stored = null;
+  var KEY = 'nc_cookie_consent_v4', box = document.getElementById('nc-cc'), stored = null;
   try { stored = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+
+  function loadMeta() {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1017638521387635');
+    fbq('track', 'PageView');
+  }
 
   function loadLinkedIn() {
     window._linkedin_partner_id = "10463508";
@@ -1697,14 +1713,17 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
     s.parentNode.insertBefore(b, s);})(window.lintrk);
   }
 
+  // Google's standard GTM snippet (its 'gtm.js' event fires Page View triggers);
+  // Consent Mode granted, since this only runs after "Accept".
   function loadGTM() {
-    var g = document.createElement('script');
-    g.async = true;
-    g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5M7F33W9';
-    document.head.appendChild(g);
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function(){window.dataLayer.push(arguments);};
-    window.gtag('js', new Date());
+    window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+    window.gtag('consent', 'default', {ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted'});
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5M7F33W9');
   }
 
   function loadX() {
@@ -1730,7 +1749,7 @@ if(reduce){draw(0);window.addEventListener('resize',function(){draw(0)})}else{ra
     });
   }
 
-  function loadTags() { loadLinkedIn(); loadGTM(); loadX(); }
+  function loadTags() { loadMeta(); loadLinkedIn(); loadGTM(); loadX(); }
 
   if (stored && stored.value === 'accepted') loadTags();
   else if (!stored) box.hidden = false;

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "How NeoCloudz collects, uses, and protects your personal information.",
 };
 
-const LAST_UPDATED = "December 4, 2026";
+const LAST_UPDATED = "December 10, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -58,8 +58,8 @@ export default function PrivacyPolicyPage() {
             When you visit the site, our hosting and infrastructure providers
             process limited technical data needed to deliver and secure the site,
             such as your IP address, browser type, and the pages you request.
-            If you click &ldquo;Accept&rdquo; in our cookie notice, LinkedIn
-            (through its Insight Tag), Google (through Google Tag Manager) and X
+            If you click &ldquo;Accept&rdquo; in our cookie notice, Meta (through
+            its Pixel), LinkedIn (through its Insight Tag), Google (through Google Tag Manager) and X
             (through its pixel) also collect data about your visit for analytics and advertising —
             see our{" "}
             <Link href="/cookie-policy" className="legal-link">
@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
             We do not sell your personal information. We share it only as needed
             with trusted service providers who help us operate the site and
             communicate with you, and, only if you accept cookies, with
-            LinkedIn, Google and X for analytics and advertising. These include:
+            Meta, LinkedIn, Google and X for analytics and advertising. These include:
           </p>
           <ul className="legal-list">
             <li>
@@ -99,6 +99,12 @@ export default function PrivacyPolicyPage() {
             <li>
               <strong>Fonts (Google Fonts).</strong> Delivers the typefaces used
               on the site; your IP address is shared with Google to load them.
+            </li>
+            <li>
+              <strong>Advertising (Meta).</strong> Only if you accept cookies,
+              the Meta Pixel receives data about your visit (such as pages
+              viewed, IP address, and browser details) to measure and target
+              our Meta ads.
             </li>
             <li>
               <strong>Advertising (LinkedIn).</strong> Only if you accept
@@ -144,7 +150,7 @@ export default function PrivacyPolicyPage() {
             processing. Residents of California and similar jurisdictions have the
             right to opt out of the &ldquo;sale&rdquo; or &ldquo;sharing&rdquo; of
             personal information. We do not sell personal information. If you
-            accept cookies, data about your visit is shared with LinkedIn,
+            accept cookies, data about your visit is shared with Meta, LinkedIn,
             Google and X for analytics and advertising, which may count as &ldquo;sharing&rdquo; under
             California law; choosing &ldquo;Necessary only&rdquo; in our cookie
             notice keeps it off. To exercise any right, please{" "}
