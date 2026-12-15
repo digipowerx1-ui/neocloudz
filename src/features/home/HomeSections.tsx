@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type ReactNode } from "react";
+import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 import {
   useDataflowCanvas,
@@ -15,6 +15,7 @@ import {
   useStorageBandwidthBars,
 } from "./effects";
 import { useRackSlots } from "./useRackSlots";
+import "./partners.css";
 
 import { PRICING_TICKER_ITEMS } from "@/lib/pricing-data";
 
@@ -170,28 +171,49 @@ const INFRASTRUCTURE_PARTNERS = [
   },
 ];
 
+/** Moves the card's spotlight to the pointer (read by CSS as --mx / --my). */
+function trackSpotlight(e: ReactPointerEvent<HTMLElement>) {
+  const card = e.currentTarget;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  card.style.setProperty("--my", `${e.clientY - r.top}px`);
+}
+
 export function HomePartners() {
   return (
-    <section className="partners-section reveal">
-      <div className="section-inner" style={{ textAlign: "center" }}>
-        <div className="hp-label" style={{ justifyContent: "center", marginBottom: "16px" }}>
+    <section className="partners-section eco-section reveal">
+      <div className="eco-backdrop" aria-hidden="true" />
+      <div className="eco-inner">
+        <div className="hp-label" style={{ justifyContent: "center", marginBottom: "18px" }}>
           Infrastructure Ecosystem
         </div>
-        <p className="partners-intro">
-          Engineered with the world&#39;s most advanced AI infrastructure partners.
-        </p>
-        <div className="partners-grid">
-          {INFRASTRUCTURE_PARTNERS.map((partner) => (
-            <div key={partner.id} className="partner-card">
-              <div className="partner-logo-area">
+        <h2 className="eco-title">
+          Engineered with the world&#39;s most advanced{" "}
+          <span className="g">AI infrastructure partners.</span>
+        </h2>
+
+        <div className="eco-grid">
+          <span className="eco-rail" aria-hidden="true" />
+          {INFRASTRUCTURE_PARTNERS.map((partner, i) => (
+            <article
+              key={partner.id}
+              className="eco-card"
+              style={{ "--i": i } as CSSProperties}
+              onPointerMove={trackSpotlight}
+            >
+              <span className="eco-index" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="eco-logo">
                 <img
                   src={partner.logo}
                   alt={partner.alt}
-                  className={`partner-logo-img logo-${partner.id}`}
+                  className={`eco-logo-img eco-logo-${partner.id}`}
                 />
               </div>
-              <p className="partner-desc">{partner.desc}</p>
-            </div>
+              <span className="eco-divider" aria-hidden="true" />
+              <p className="eco-desc">{partner.desc}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -647,6 +669,7 @@ import {
   GemmaLogo,
   MoonshotLogo,
 } from "@/features/token-factory/ModelIcons";
+import { ModelCarousel } from "./ModelCarousel";
 
 interface AIModelCard {
   name: string;
@@ -786,58 +809,10 @@ export function HomeAIModels() {
           </p>
         </div>
 
-        <div className="ai-models-grid">
-          {AI_MODELS.map((model, i) => (
-            <div className="ai-model-card" key={i}>
-              <div className="ai-model-header">
-                <div className="ai-model-icon" style={{ background: model.iconBg }}>
-                  {model.icon}
-                </div>
-                <div className="ai-model-identity">
-                  <div className="ai-model-name">{model.name}</div>
-                  <div className="ai-model-provider">by {model.provider}</div>
-                </div>
-              </div>
-
-              <div className="ai-model-tags">
-                {model.tags.map((tag, ti) => (
-                  <span className={`ai-tag ai-tag--${tag.variant}`} key={ti}>
-                    {tag.label}
-                  </span>
-                ))}
-              </div>
-
-              <div className="ai-model-specs">
-                <span title="Context Window">{model.context}</span>
-                <span className="ai-spec-dot">·</span>
-                <span title="Time to first token">{model.latency}</span>
-                <span className="ai-spec-dot">·</span>
-                <span className="ai-model-quality" title="Quality Benchmark Index">
-                  quality {model.quality.toFixed(1)}
-                </span>
-              </div>
-
-              {model.desc && (
-                <div className="ai-model-desc">{model.desc}</div>
-              )}
-
-              <div className="ai-model-pricing">
-                <div className="ai-model-pricing-info">
-                  <div className="ai-pricing-label">Pricing</div>
-                  <div className="ai-pricing-rate">
-                    <span className="ai-rate-val">{model.pricing.rate}</span>
-                  </div>
-                  <div className="ai-pricing-cached">
-                    Cached <span className="ai-cached-val">{model.pricing.cached}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ModelCarousel models={AI_MODELS} />
 
         <p className="ai-models-footnote">
-          TTFT is median time to first token - quality is a 0-10 benchmark index - prices are list prices in USD per 1M tokens
+          Prices are list prices in USD per 1M tokens
         </p>
       </div>
     </section>

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useFaqAccordion, useScrollReveal } from "./effects";
-import { HomeHero } from "./HomeHero";
+import { HeroSection } from "./hero/HeroSection";
 import {
   HomeAIModels,
   HomeCta,
@@ -23,7 +23,7 @@ export function HomeShell() {
 
   return (
     <div className="home-page" ref={rootRef}>
-      <HomeHero />
+      <HeroSection />
       <HomeAIModels />
       <div className="section-divider" />
       <HomePartners />
