@@ -1,0 +1,118 @@
+/* ── Why NeoCloudz cards ──
+   Solid, crisp cards with no glows. Each item's colour shows in its icon tile
+   and, on hover, in the border.
+   Scoped to #why so these rules outrank the older ones in home.css. */
+
+/* Room above the "Why NeoCloudz" label, so it is not pressed against the section before. */
+.home-page section#why.hp-section {
+  padding-top: 64px;
+}
+
+.home-page #why .why-features {
+  gap: 18px;
+  max-width: 1320px;
+}
+
+.home-page #why .why-item {
+  position: relative;
+  min-height: 248px;
+  gap: 0;
+  padding: 28px 26px 30px;
+  align-items: center;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px solid rgba(var(--fg-rgb), 0.08);
+  background:
+    linear-gradient(180deg, rgba(var(--fg-rgb), 0.04), rgba(var(--fg-rgb), 0.012) 60%),
+    var(--surface);
+  box-shadow: inset 0 1px 0 rgba(var(--fg-rgb), 0.05);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: default;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.home-page #why .why-item::before,
+.home-page #why .why-item::after {
+  content: none;
+}
+
+.home-page #why .why-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--item-rgb), 0.4);
+  box-shadow: inset 0 1px 0 rgba(var(--fg-rgb), 0.06);
+}
+
+/* Icon tile: a solid tint with a hairline border and an inner highlight. */
+.home-page #why .why-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 26px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--item-rgb), 0.3);
+  background: linear-gradient(160deg, rgba(var(--item-rgb), 0.16), rgba(var(--item-rgb), 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page #why .why-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.home-page #why .why-item:hover .why-icon {
+  transform: scale(1.05);
+  border-color: rgba(var(--item-rgb), 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.home-page #why .why-content {
+  align-items: center;
+}
+
+.home-page #why .why-title {
+  margin-bottom: 10px;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.35px;
+  text-align: center;
+}
+
+.home-page #why .why-desc {
+  max-width: 230px;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  color: rgba(var(--white-rgb), 0.64);
+}
+
+.home-page #why .why-item:hover .why-desc {
+  color: rgba(var(--white-rgb), 0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page #why .why-item,
+  .home-page #why .why-icon {
+    transition: none;
+  }
+
+  .home-page #why .why-item:hover,
+  .home-page #why .why-item:hover .why-icon {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-page #why .why-item {
+    min-height: 0;
+    padding: 24px 22px 26px;
+  }
+
+  .home-page #why .why-desc {
+    max-width: 80%;
+  }
+}

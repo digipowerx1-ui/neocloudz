@@ -1,4 +1,4 @@
-/* ── Homepage hero: headline + sign-up, 3D model towers, Token Factory playground ──
+/* ── Homepage hero: centred headline + buttons over a flowing field of dots ──
    Every class starts with nh- so nothing leaks into other sections. Rules are
    scoped under .home-page so they outrank its `.home-page *` margin/padding reset.
    The hero stays dark in both themes, as in the design. */
@@ -10,109 +10,136 @@
   z-index: 1;
   overflow: hidden;
   isolation: isolate;
-  padding: 100px 32px 80px;
-  background:
-    radial-gradient(60% 55% at 74% 34%, rgba(45, 255, 122, 0.07), transparent 70%),
-    #030605;
+  /* Fills the whole screen; the header overlaps the top padding. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 100px 32px 22vh;
+  background: #080c0a; /* same as the ring page, so there is no seam below the nav */
   color: #f4f7f5;
   font-family: 'Inter', sans-serif;
 }
 
-/* Dot grid at both edges, with a few lit green cells. */
-.home-page .nh-grid-dots {
+/* ── Dot field, edge to edge behind everything ── */
+.home-page .nh-field {
   position: absolute;
   inset: 0;
   z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  background-image:
-    radial-gradient(circle, rgba(45, 255, 122, 0.85) 1.6px, transparent 2.4px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, transparent 1.6px);
-  background-size: 126px 162px, 18px 18px;
-  background-position: 9px 45px, 0 0;
-  -webkit-mask-image: linear-gradient(90deg, #000, transparent 11%, transparent 89%, #000);
-  mask-image: linear-gradient(90deg, #000, transparent 11%, transparent 89%, #000);
-  animation: nh-twinkle 5s ease-in-out infinite alternate;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.home-page .nh-field[data-ready] {
+  opacity: 1;
+}
+
+/* The ring page takes the pointer itself: it parts around the cursor and ripples on click. */
+/* Starts below the nav, so the whole ring fits in the visible part of the hero. */
+.home-page .nh-ring {
+  top: 64px;
+  height: calc(100% - 64px);
+  border: 0;
+  pointer-events: auto;
+  background: transparent;
+}
+
+@media (max-width: 960px) {
+  .home-page .nh-ring {
+    top: 56px;
+    height: calc(100% - 56px);
+  }
 }
 
 .home-page .nh-inner {
   position: relative;
-  max-width: 1310px;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
   margin: 0 auto;
 }
 
-.home-page .nh-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+/* ── Copy ── */
+.home-page .nh-copy {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 24px;
+  text-align: center;
 }
 
-/* ── Copy ── */
+.home-page .nh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 7px 16px 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(244, 247, 245, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.home-page .nh-eyebrow-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dff7a;
+}
+
+.home-page .nh-eyebrow-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(45, 255, 122, 0.6);
+  animation: nh-ping 2.4s ease-out infinite;
+}
+
 .home-page .nh-title {
-  font-size: clamp(40px, 4.15vw, 66px);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-size: clamp(42px, 6vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
   color: #f4f7f5;
 }
 
 .home-page .nh-accent {
   color: #34f08b;
-  background: linear-gradient(90deg, #2dff7a, #3ee8a0);
+  /* A slow light sweep across the accent line. */
+  background: linear-gradient(100deg, #2dff7a 0%, #3ee8a0 40%, #9dffc8 50%, #3ee8a0 60%, #2dff7a 100%);
+  background-size: 250% 100%;
+  animation: nh-sheen 8s ease-in-out infinite;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .home-page .nh-lede {
-  margin-top: 22px;
-  max-width: 600px;
-  font-size: clamp(16px, 1.45vw, 21px);
-  line-height: 1.45;
-  color: rgba(244, 247, 245, 0.86);
+  margin-top: 26px;
+  max-width: 620px;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.55;
+  color: rgba(244, 247, 245, 0.7);
 }
 
-/* ── Sign-up ── */
-.home-page .nh-signup {
-  max-width: 594px;
-  margin-top: 34px;
-}
-
-.home-page .nh-label {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #f4f7f5;
-}
-
-.home-page .nh-form-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
-}
-
-.home-page .nh-input {
-  height: 46px;
-  width: 100%;
-  padding: 0 18px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.025);
-  color: #f4f7f5;
-  font: inherit;
-  font-size: 15px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.home-page .nh-input::placeholder {
-  color: rgba(244, 247, 245, 0.62);
-}
-
-.home-page .nh-input:focus {
-  border-color: rgba(45, 255, 122, 0.7);
-  box-shadow: 0 0 0 3px rgba(45, 255, 122, 0.15);
+/* ── Buttons ── */
+.home-page .nh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 40px;
 }
 
 .home-page .nh-btn {
@@ -120,395 +147,67 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 46px;
+  height: 50px;
   padding: 0 30px;
-  border-radius: 10px;
+  border-radius: 999px;
   font: inherit;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .home-page .nh-btn-primary {
+  position: relative;
+  overflow: hidden;
   border: 0;
   background: #34f08b;
   color: #04130a;
 }
 
-.home-page .nh-btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 30px -10px rgba(45, 255, 122, 0.7);
+.home-page .nh-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  translate: -120% 0;
+  transition: translate 0.7s ease;
 }
 
-.home-page .nh-btn-primary svg {
+.home-page .nh-btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.home-page .nh-btn-primary:hover::after {
+  translate: 120% 0;
+}
+
+.home-page .nh-btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f7f5;
+  backdrop-filter: blur(8px);
+}
+
+.home-page .nh-btn-ghost:hover {
+  transform: translateY(-1px);
+  border-color: rgba(45, 255, 122, 0.55);
+  color: #34f08b;
+}
+
+.home-page .nh-btn svg {
   transition: transform 0.2s ease;
 }
 
-.home-page .nh-btn-primary:hover svg {
+.home-page .nh-btn:hover svg {
   transform: translateX(3px);
 }
 
-.home-page .nh-or {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin: 14px 0;
-  font-size: 16px;
-  color: rgba(244, 247, 245, 0.75);
-}
-
-.home-page .nh-or::before,
-.home-page .nh-or::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.32);
-}
-
-.home-page .nh-btn-google {
-  width: 100%;
-  gap: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  background: transparent;
-  color: #f4f7f5;
-  font-weight: 500;
-}
-
-.home-page .nh-btn-google:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.home-page .nh-btn:focus-visible,
-.home-page .nh-tower-label:focus-visible {
+.home-page .nh-btn:focus-visible {
   outline: 2px solid #2dff7a;
   outline-offset: 3px;
-}
-
-/* ── 3D towers ── */
-.home-page .nh-visual {
-  position: relative;
-  margin-right: -32px;
-}
-
-.home-page .nh-towers {
-  position: relative;
-  height: 520px;
-  touch-action: pan-y;
-}
-
-.home-page .nh-towers-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 98%);
-  mask-image: linear-gradient(180deg, #000 76%, transparent 98%);
-}
-
-.home-page .nh-towers-lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.home-page .nh-towers-lines line {
-  stroke: rgba(45, 255, 122, 0.75);
-  stroke-width: 1.4;
-  transition: stroke 0.3s ease;
-}
-
-.home-page .nh-towers-lines line.is-active {
-  stroke: #7dffb2;
-  stroke-width: 1.8;
-}
-
-.home-page .nh-tower-dot {
-  position: absolute;
-  top: -5px;
-  left: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #2dff7a;
-  box-shadow: 0 0 0 3px rgba(45, 255, 122, 0.2), 0 0 14px rgba(45, 255, 122, 0.9);
-  pointer-events: none;
-}
-
-.home-page .nh-tower-dot.is-active::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px solid rgba(45, 255, 122, 0.8);
-  animation: nh-ping 1.6s ease-out infinite;
-}
-
-.home-page .nh-tower-labels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.home-page .nh-tower-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  padding: 6px 8px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: transparent;
-  color: #f4f7f5;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-  white-space: nowrap;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-  cursor: pointer;
-  pointer-events: auto;
-  opacity: 0;
-  transition: opacity 0.5s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-.home-page .nh-towers[data-ready] .nh-tower-label {
-  opacity: 1;
-}
-
-.home-page .nh-tower-label:hover,
-.home-page .nh-tower-label.is-active {
-  color: #fff;
-  text-shadow: 0 0 18px rgba(45, 255, 122, 0.75), 0 2px 12px rgba(0, 0, 0, 0.9);
-}
-
-.home-page .nh-tower-icon {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 3px;
-}
-
-.home-page .nh-tower-icon img,
-.home-page .nh-tower-icon svg {
-  display: block;
-}
-
-.home-page .nh-tower-brand {
-  font-size: 22px;
-  font-weight: 500;
-  color: #8ab4f8;
-  text-shadow: none;
-}
-
-/* WebGL unavailable: show the models as a plain list. */
-.home-page .nh-towers[data-fallback] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: auto;
-  min-height: 260px;
-}
-
-.home-page .nh-towers[data-fallback] .nh-tower-labels {
-  position: static;
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  gap: 20px;
-}
-
-.home-page .nh-towers[data-fallback] .nh-tower-label {
-  position: static;
-  opacity: 1;
-  transform: none !important;
-}
-
-.home-page .nh-towers[data-fallback] .nh-towers-canvas,
-.home-page .nh-towers[data-fallback] .nh-towers-lines,
-.home-page .nh-towers[data-fallback] .nh-tower-dot {
-  display: none;
-}
-
-/* ── Playground panel ── */
-.home-page .nh-play {
-  position: relative;
-  z-index: 2;
-  margin-top: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  background: rgba(5, 13, 9, 0.88);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  overflow: hidden;
-}
-
-.home-page .nh-play-bar {
-  display: grid;
-  grid-template-columns: auto auto 1fr auto;
-  align-items: center;
-  gap: 40px;
-  height: 42px;
-  padding: 0 18px 0 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 15px;
-}
-
-.home-page .nh-play-dots {
-  display: inline-flex;
-  gap: 9px;
-}
-
-.home-page .nh-play-dots span {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #ff5f57;
-}
-
-.home-page .nh-play-dots span:nth-child(2) { background: #febc2e; }
-.home-page .nh-play-dots span:nth-child(3) { background: #28c840; }
-
-.home-page .nh-play-crumbs {
-  color: #f4f7f5;
-  white-space: nowrap;
-}
-
-.home-page .nh-play-crumbs span {
-  margin: 0 12px;
-  color: rgba(244, 247, 245, 0.6);
-}
-
-.home-page .nh-play-brand {
-  display: flex;
-  justify-content: center;
-  /* Optically centre the logo on the whole bar, not the leftover column. */
-  margin-left: -200px;
-}
-
-.home-page .nh-play-brand img {
-  height: 26px;
-  width: auto;
-}
-
-.home-page .nh-play-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(45, 255, 122, 0.22);
-  background: rgba(45, 255, 122, 0.1);
-  color: #34f08b;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.home-page .nh-play-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2dff7a;
-  animation: nh-blink 1.8s ease-in-out infinite;
-}
-
-.home-page .nh-play-body {
-  display: grid;
-  grid-template-columns: 380px minmax(0, 1fr);
-  align-items: center;
-}
-
-.home-page .nh-play-title {
-  position: relative;
-  padding: 0 32px;
-  font-size: clamp(26px, 2.4vw, 34px);
-  font-weight: 800;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  color: #f4f7f5;
-}
-
-.home-page .nh-play-title::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: -10px;
-  bottom: -10px;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.home-page .nh-play-title span {
-  color: #34f08b;
-}
-
-.home-page .nh-play-code {
-  min-width: 0;
-  padding: 10px 24px 14px 42px;
-}
-
-.home-page .nh-play-tab {
-  display: inline-block;
-  padding: 4px 18px;
-  border: 1px solid rgba(45, 255, 122, 0.28);
-  border-radius: 8px 8px 4px 4px;
-  background: rgba(45, 255, 122, 0.16);
-  color: #f4f7f5;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.home-page .nh-play-code pre {
-  margin-top: 10px;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.38;
-  color: #e6ebe8;
-  scrollbar-width: thin;
-}
-
-.home-page .nh-code-line {
-  display: flex;
-  min-height: 1.38em;
-}
-
-.home-page .nh-code-n {
-  flex: 0 0 38px;
-  color: rgba(244, 247, 245, 0.75);
-  user-select: none;
-}
-
-.home-page .nh-code-t {
-  white-space: pre;
-}
-
-.home-page .nh-tk-k { color: #c792ea; }
-.home-page .nh-tk-f { color: #5eead4; }
-.home-page .nh-tk-s { color: #e7d36f; }
-
-.home-page .nh-caret {
-  display: inline-block;
-  width: 2px;
-  height: 1.05em;
-  margin-left: 1px;
-  vertical-align: -2px;
-  background: #2dff7a;
-}
-
-.home-page .nh-inner {
-  z-index: 1;
 }
 
 /* ── Entrance ── */
@@ -518,70 +217,41 @@
 
 .home-page .nh-d1 { animation-delay: 0.1s; }
 .home-page .nh-d2 { animation-delay: 0.2s; }
-.home-page .nh-d3 { animation-delay: 0.35s; }
 
 @keyframes nh-rise {
   from { opacity: 0; translate: 0 22px; }
   to { opacity: 1; translate: none; }
 }
 
-@keyframes nh-twinkle {
-  from { opacity: 0.75; }
-  to { opacity: 1; }
+@keyframes nh-sheen {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
 }
 
 @keyframes nh-ping {
-  from { opacity: 0.9; transform: scale(0.6); }
-  to { opacity: 0; transform: scale(1.8); }
-}
-
-@keyframes nh-blink {
-  50% { opacity: 0.35; }
+  from { opacity: 0.9; transform: scale(0.5); }
+  to { opacity: 0; transform: scale(1.6); }
 }
 
 /* ── Responsive ── */
-@media (max-width: 1180px) {
-  .home-page .nh-towers { height: 460px; }
-  .home-page .nh-play-body { grid-template-columns: 300px minmax(0, 1fr); }
-  .home-page .nh-play-brand { margin-left: -120px; }
-}
-
 @media (max-width: 960px) {
-  .home-page .nh-hero { padding: 104px 22px 72px; }
-  .home-page .nh-top { grid-template-columns: 1fr; gap: 8px; }
-  .home-page .nh-copy { text-align: center; }
-  .home-page .nh-lede,
-  .home-page .nh-signup { margin-left: auto; margin-right: auto; }
-  .home-page .nh-signup { text-align: left; }
-  .home-page .nh-visual { margin: 0 -22px; }
-  .home-page .nh-towers { height: 440px; }
-  .home-page .nh-play-bar { grid-template-columns: auto 1fr auto; gap: 18px; }
-  .home-page .nh-play-brand { display: none; }
-  .home-page .nh-play-body { grid-template-columns: 1fr; }
-  .home-page .nh-play-title { padding: 20px 22px 6px; }
-  .home-page .nh-play-title::after { display: none; }
-  .home-page .nh-play-code { padding: 8px 18px 14px; }
+  .home-page .nh-hero { padding: 104px 22px 18vh; }
 }
 
 @media (max-width: 600px) {
-  .home-page .nh-hero { padding: 92px 16px 56px; }
-  .home-page .nh-form-row { grid-template-columns: 1fr; gap: 12px; }
+  .home-page .nh-hero { padding: 92px 16px 16vh; }
+  .home-page .nh-eyebrow { font-size: 12px; }
+  .home-page .nh-actions { width: 100%; }
   .home-page .nh-btn { width: 100%; }
-  .home-page .nh-towers { height: 360px; margin-top: 44px; }
-  .home-page .nh-tower-label { font-size: 12px; padding: 4px 6px; }
-  .home-page .nh-tower-brand { font-size: 16px; }
-  .home-page .nh-play-crumbs { font-size: 13px; }
-  .home-page .nh-play-bar { gap: 12px; padding: 0 12px; }
-  .home-page .nh-play-crumbs span { margin: 0 6px; }
-  .home-page .nh-play-code pre { font-size: 12px; }
-  .home-page .nh-code-n { flex-basis: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-page .nh-rise,
-  .home-page .nh-grid-dots,
-  .home-page .nh-play-live-dot,
-  .home-page .nh-tower-dot.is-active::after {
+  .home-page .nh-accent,
+  .home-page .nh-eyebrow-dot::after {
     animation: none;
   }
+
+  .home-page .nh-field { transition: none; }
+  .home-page .nh-btn-primary::after { display: none; }
 }

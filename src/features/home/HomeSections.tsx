@@ -6,7 +6,6 @@ import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent, typ
 import {
   useDataflowCanvas,
   useHomeWaveCanvas,
-  useNvlinkCanvas,
 } from "./canvases";
 import {
   useBenchBars,
@@ -16,6 +15,7 @@ import {
 } from "./effects";
 import { useRackSlots } from "./useRackSlots";
 import "./partners.css";
+import "./why.css";
 
 import { PRICING_TICKER_ITEMS } from "@/lib/pricing-data";
 
@@ -126,23 +126,6 @@ export function HomeGpuCatalog() {
   );
 }
 
-export function HomeNvlink() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useNvlinkCanvas(ref);
-  return (
-    <div className="nvlink-section reveal">
-      <div className="hp-label" style={{ justifyContent: "center" }}>
-        NVLink 4.0 · All-to-All Mesh
-      </div>
-      <div className="hp-h2" style={{ fontSize: "clamp(24px,2.5vw,38px)" }}>
-        Every GPU Talks to Every GPU.<br />
-        <span className="g">At 900 GB/s.</span>
-      </div>
-      <canvas id="nvlink-canvas" ref={ref} width={960} height={260} aria-hidden="true" />
-    </div>
-  );
-}
-
 
 const INFRASTRUCTURE_PARTNERS = [
   {
@@ -188,12 +171,12 @@ export function HomePartners() {
           Infrastructure Ecosystem
         </div>
         <h2 className="eco-title">
-          Engineered with the world&#39;s most advanced{" "}
+          Engineered with the world&#39;s most advanced
+          <br />
           <span className="g">AI infrastructure partners.</span>
         </h2>
 
         <div className="eco-grid">
-          <span className="eco-rail" aria-hidden="true" />
           {INFRASTRUCTURE_PARTNERS.map((partner, i) => (
             <article
               key={partner.id}
@@ -201,9 +184,6 @@ export function HomePartners() {
               style={{ "--i": i } as CSSProperties}
               onPointerMove={trackSpotlight}
             >
-              <span className="eco-index" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <div className="eco-logo">
                 <img
                   src={partner.logo}
@@ -211,8 +191,9 @@ export function HomePartners() {
                   className={`eco-logo-img eco-logo-${partner.id}`}
                 />
               </div>
-              <span className="eco-divider" aria-hidden="true" />
-              <p className="eco-desc">{partner.desc}</p>
+              <div className="eco-body">
+                <p className="eco-desc">{partner.desc}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -402,9 +383,12 @@ const WHY_ITEMS: Array<WhyItem & { color: string; colorRgb: string }> = [
   {
     color: "var(--green)",
     colorRgb: "45, 255, 122",
+    // A GPU chip with a bolt in its core
     icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="5" y="5" width="14" height="14" rx="2.5" />
+        <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+        <path d="M12.8 8.5 10.3 12.3h3.4l-2.5 3.7" />
       </svg>
     ),
     title: "Peak Performance",
@@ -413,10 +397,12 @@ const WHY_ITEMS: Array<WhyItem & { color: string; colorRgb: string }> = [
   {
     color: "var(--blue)",
     colorRgb: "77, 200, 255",
+    // Two server units with status lights
     icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="M12 8v8M8 12h8" opacity="0.65" />
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3.5" width="18" height="7" rx="2" />
+        <rect x="3" y="13.5" width="18" height="7" rx="2" />
+        <path d="M7 7h.01M7 17h.01M10.5 7h.01M10.5 17h.01M14 7h3.5M14 17h3.5" />
       </svg>
     ),
     title: "Enterprise Reliability",
@@ -425,9 +411,12 @@ const WHY_ITEMS: Array<WhyItem & { color: string; colorRgb: string }> = [
   {
     color: "var(--green)",
     colorRgb: "45, 255, 122",
+    // A small block growing out into a larger frame
     icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M21 3l-6.5 6.5M21 3h-6M21 3v6M3 21l6.5-6.5M3 21h6M3 21v-6M21 21l-6.5-6.5M21 21v-6M21 21h-6M3 3l6.5 6.5M3 3v6M3 3h6" />
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="13" width="8" height="8" rx="1.8" />
+        <path d="M3 9V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+        <path d="M14 10l5-5M15 5h4v4" />
       </svg>
     ),
     title: "Seamless Scaling",
@@ -436,12 +425,11 @@ const WHY_ITEMS: Array<WhyItem & { color: string; colorRgb: string }> = [
   {
     color: "var(--amber)",
     colorRgb: "255, 184, 77",
+    // A leaf, for lower-carbon power
     icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="2" y="7" width="16" height="10" rx="2" ry="2" />
-        <path d="M22 11v2" />
-        <path d="M6 10l2 2-2 2" opacity="0.8" />
-        <path d="M10 10l2 2-2 2" opacity="0.5" />
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M11 20.5c-4.4 0-7-3-7-7C4 7.5 9.5 3.5 20 3.5c0 10-3.6 17-9 17z" />
+        <path d="M4.5 21c2.5-5 6.5-9.5 11.5-12" />
       </svg>
     ),
     title: "Sustainable Power",
@@ -450,10 +438,11 @@ const WHY_ITEMS: Array<WhyItem & { color: string; colorRgb: string }> = [
   {
     color: "var(--blue)",
     colorRgb: "77, 200, 255",
+    // A usage chart in a window
     icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-        <circle cx="12" cy="12" r="3" />
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2.5" />
+        <path d="M8 16.5v-4M12 16.5v-9M16 16.5v-6" />
       </svg>
     ),
     title: "Transparent Access",
@@ -466,10 +455,10 @@ export function HomeWhy() {
   return (
     <section className="hp-section dark" id="why" ref={ref}>
       <div style={{ textAlign: "center", marginBottom: "52px" }}>
-        <div className="hp-label" style={{ justifyContent: "center", marginBottom: "16px" }}>
+        <div className="hp-label" style={{ justifyContent: "center", marginBottom: "24px" }}>
           Why NeoCloudz
         </div>
-        <h2 className="hp-h2" style={{ textAlign: "center", margin: "0 auto", maxWidth: "900px" }}>
+        <h2 className="hp-h2" style={{ textAlign: "center", margin: "0 auto", maxWidth: "1200px" }}>
           Purpose-Built for Performance
           <br />
           <span className="g">Our GPU-as-a-Service platform delivers:</span>
@@ -810,10 +799,6 @@ export function HomeAIModels() {
         </div>
 
         <ModelCarousel models={AI_MODELS} />
-
-        <p className="ai-models-footnote">
-          Prices are list prices in USD per 1M tokens
-        </p>
       </div>
     </section>
   );

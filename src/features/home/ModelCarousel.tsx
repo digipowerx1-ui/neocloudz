@@ -183,25 +183,6 @@ export function ModelCarousel({ models }: { models: CarouselModel[] }) {
         })}
       </div>
 
-      <div className="mc-controls">
-        <button type="button" className="mc-arrow" onClick={() => go(-1)} aria-label="Previous model">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M19 12H5M11 18l-6-6 6-6" />
-          </svg>
-        </button>
-        <div className="mc-progress" aria-hidden="true">
-          <span
-            className="mc-progress-bar"
-            style={{ width: `calc((100% - 36px) / ${n})`, transform: `translateX(${active * 100}%)` }}
-          />
-        </div>
-        <button type="button" className="mc-arrow" onClick={() => go(1)} aria-label="Next model">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </button>
-      </div>
-
       <p className="mc-status" aria-live={paused ? "polite" : "off"}>
         {current.name}, {active + 1} of {n}
       </p>

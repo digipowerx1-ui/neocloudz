@@ -8,7 +8,6 @@ import {
   HomeCta,
   HomeFaq,
   HomeGpuCatalog,
-  HomeNvlink,
   HomePartners,
   HomeRack,
   HomeStorage,
@@ -30,8 +29,6 @@ export function HomeShell() {
       <HomeWhy />
       <div className="section-divider" />
       <HomeGpuCatalog />
-      <div className="section-divider" />
-      <HomeNvlink />
       <div className="section-divider" />
       <HomeRack />
       <div className="anim-divider" />
