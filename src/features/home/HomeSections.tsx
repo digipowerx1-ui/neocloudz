@@ -6,7 +6,7 @@ import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent, typ
 import {
   useDataflowCanvas,
 } from "./canvases";
-import { useCtaWaveParticles } from "./cta/useCtaWaveParticles";
+import { useCtaWaveParticles } from "@/hooks/useCtaWaveParticles";
 import {
   useBenchBars,
   useCtaParticleBurst,
@@ -877,7 +877,7 @@ export function HomeFaq() {
 export function HomeCta() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const launchBtnRef = useRef<HTMLAnchorElement>(null);
-  useCtaWaveParticles(canvasRef);
+  useCtaWaveParticles(canvasRef, "low");
   useCtaParticleBurst(launchBtnRef);
   return (
     <div className="cta-banner">

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { useWaveformCanvas } from "@/hooks/useWaveformCanvas";
+import { useCtaWaveParticles } from "@/hooks/useCtaWaveParticles";
 
 interface CtaSectionProps {
   source?: string;
@@ -10,7 +10,7 @@ interface CtaSectionProps {
 
 export default function CtaSection({ source = "page" }: CtaSectionProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  useWaveformCanvas(canvasRef);
+  useCtaWaveParticles(canvasRef);
 
   return (
     <section className="cta-banner" id="cta">

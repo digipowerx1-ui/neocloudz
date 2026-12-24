@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRingBackdrop } from "./useRingBackdrop";
 
 const SRC = "/hero/particle-ring-neocloudz.html";
 
@@ -17,6 +18,8 @@ export function HeroRing() {
     const doc = frame.current?.contentDocument;
     if (doc && doc.readyState === "complete" && doc.location.pathname === SRC) setReady(true);
   }, []);
+
+  useRingBackdrop(frame, ready);
 
   return (
     <iframe

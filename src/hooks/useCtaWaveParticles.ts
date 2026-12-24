@@ -36,6 +36,7 @@ const VERTEX_SHADER = /* glsl */ `
   uniform float uAmp;
   uniform float uPointSize;
   uniform float uExposure;
+  uniform float uCopyDim;   // particle brightness behind centred copy (1 = no dimming)
   uniform float uIntro;     // 0 = scattered dust, 1 = waves assembled
   uniform vec3 uPointer;    // xy px, z strength
   uniform vec4 uRipple;     // xy px, z age in seconds, w strength
@@ -97,7 +98,9 @@ const VERTEX_SHADER = /* glsl */ `
     vColor = mix(color, uHighlight, clamp(hot, 0.0, 0.8));
 
     float side = smoothstep(0.0, 0.1, x / uSize.x) * smoothstep(1.0, 0.9, x / uSize.x);
-    vAlpha = min(uExposure * aSeed.w * side * mix(1.0, 0.4, loose)
+    // Like the hero, dim the grains behind the text so it stays readable.
+    float copy = mix(uCopyDim, 1.0, smoothstep(230.0, 430.0, abs(p.x - uSize.x * 0.5)));
+    vAlpha = min(uExposure * aSeed.w * side * copy * mix(1.0, 0.4, loose)
            * (0.75 + 0.8 * crest + 0.75 * touch + 1.45 * shock) * it * it, 1.0);
 
     gl_PointSize = uPointSize * (0.85 + 0.4 * aSeed.z);
@@ -157,7 +160,14 @@ function rgb(triplet: string) {
   return new THREE.Vector3(r, g, b);
 }
 
-export function useCtaWaveParticles(canvasRef: RefObject<HTMLCanvasElement | null>) {
+/**
+ * `placement` applies to the dark theme: "low" runs flatter waves under the
+ * buttons, "center" runs them behind the copy. The light theme is always centred.
+ */
+export function useCtaWaveParticles(
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  placement: "center" | "low" = "center",
+) {
   useEffect(() => {
     const canvas = canvasRef.current;
     const banner = canvas?.parentElement;
@@ -180,6 +190,7 @@ export function useCtaWaveParticles(canvasRef: RefObject<HTMLCanvasElement | nul
       uAmp: { value: 1 },
       uPointSize: { value: 1.6 },
       uExposure: { value: 0.4 },
+      uCopyDim: { value: 1 },
       uIntro: { value: motion < 1 ? 1 : 0 },
       uPointer: { value: new THREE.Vector3() },
       uRipple: { value: new THREE.Vector4(0, 0, 99, 0) },
@@ -214,8 +225,10 @@ export function useCtaWaveParticles(canvasRef: RefObject<HTMLCanvasElement | nul
       );
 
       uniforms.uSize.value.set(W, H);
-      uniforms.uBaseY.value = light ? H / 2 : H * 0.82;
-      uniforms.uAmp.value = light ? 1 : 0.72;
+      const low = placement === "low" && !light;
+      uniforms.uBaseY.value = low ? H * 0.82 : H / 2;
+      uniforms.uAmp.value = low ? 0.72 : 1;
+      uniforms.uCopyDim.value = low ? 1 : 0.35;
       uniforms.uPointSize.value = 1.6 * dpr;
       uniforms.uExposure.value = light ? 0.34 : 0.42;
 
@@ -325,5 +338,5 @@ export function useCtaWaveParticles(canvasRef: RefObject<HTMLCanvasElement | nul
       material.dispose();
       renderer.dispose();
     };
-  }, [canvasRef]);
+  }, [canvasRef, placement]);
 }

@@ -182,6 +182,36 @@
     radial-gradient(ellipse 40% 34% at 50% 48%, rgba(0, 0, 0, 0.56) 0%, transparent 100%);
 }
 
+/* Ring backdrop: the hero ring stays pinned to the screen behind the sections.
+   Its opacity is driven by scroll in hero/useRingBackdrop.ts (same media query). */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-theme="light"]) .home-page .nh-ring {
+    position: fixed;
+    height: calc(100vh - 64px);
+  }
+
+  :root:not([data-theme="light"]) .home-page .nh-ring[data-ready] {
+    opacity: var(--ring-opacity, 1);
+  }
+
+  /* Later sections paint over the hero, and so over the pinned ring. */
+  :root:not([data-theme="light"]) .home-page > :not(.nh-hero) {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* No fade to black at the hero's edge: it would cut across the ring on scroll. */
+  :root:not([data-theme="light"]) .home-page .nh-scrim {
+    background: radial-gradient(ellipse 40% 34% at 50% 48%, rgba(0, 0, 0, 0.56) 0%, transparent 100%);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-theme="light"]) .home-page .nh-ring {
+    height: calc(100vh - 56px);
+  }
+}
+
 /* ============================================================================
    2. OPEN AI MODELS — Restrained Level 3 spotlight behind featured card only
    ============================================================================ */
