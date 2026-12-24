@@ -49,7 +49,7 @@ export function HomeGpuCatalog() {
       </div>
       <p className="hp-sub">
         Rent single GPUs, full nodes, or entire bare-metal clusters. Provision in
-        under 60 seconds with full root access and no shared-tenancy noise.
+        under 60 seconds with full root access and no shared&nbsp;tenancy noise.
       </p>
 
       <div className="gpu-catalog">

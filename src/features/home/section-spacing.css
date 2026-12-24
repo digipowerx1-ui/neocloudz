@@ -1,0 +1,39 @@
+/* One vertical rhythm for every homepage section, in both themes.
+   Neighbouring sections each add --section-space, so the gap you see is twice this.
+   !important because older responsive rules in home.css use it on the same paddings. */
+
+.home-page {
+  --section-space: 72px;
+}
+
+@media (max-width: 1024px) {
+  .home-page {
+    --section-space: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page {
+    --section-space: 40px;
+  }
+}
+
+.home-page > .hp-section,
+.home-page > .partners-section,
+.home-page > .rack-section-row,
+.home-page > .cta-banner {
+  padding-top: var(--section-space) !important;
+  padding-bottom: var(--section-space) !important;
+}
+
+/* .section-divider is the only line between sections, so drop the borders that
+   the CTA and the footer would otherwise draw next to it. */
+.home-page > .cta-banner,
+:root body:has(.home-page) footer {
+  border-top: 0 !important;
+}
+
+/* Dark theme: the particle waves run below the buttons and need this room. */
+:root:not([data-theme="light"]) .home-page > .cta-banner {
+  padding-bottom: calc(var(--section-space) + 96px) !important;
+}

@@ -906,6 +906,11 @@
   max-width: 580px;
 }
 
+.home-page #gpus > .hp-h2,
+.home-page #gpus > .hp-sub {
+  text-align: center;
+}
+
 .home-page .hp-section.light .hp-sub {
   color: rgba(var(--bg-rgb), 0.78);
 }
