@@ -268,10 +268,10 @@ export function useHomeWaveCanvas(canvasRef: RefObject<HTMLCanvasElement | null>
     let H = 0;
     let t = 0;
     const waves = [
-      { amp: 30, fr: 0.008, spd: 1.0, col: `rgba(${T.green},`, lw: 1.5, ph: 0 },
-      { amp: 18, fr: 0.014, spd: 1.7, col: `rgba(${T.green},`, lw: 0.8, ph: 2.1 },
-      { amp: 42, fr: 0.005, spd: 0.65, col: `rgba(${T.blue},`, lw: 1.0, ph: 4.3 },
-      { amp: 14, fr: 0.02, spd: 2.2, col: `rgba(${T.amber},`, lw: 0.6, ph: 1.0 },
+      { amp: 30, fr: 0.008, spd: 1.0, col: "green" as const, lw: 1.5, ph: 0 },
+      { amp: 18, fr: 0.014, spd: 1.7, col: "green" as const, lw: 0.8, ph: 2.1 },
+      { amp: 42, fr: 0.005, spd: 0.65, col: "blue" as const, lw: 1.0, ph: 4.3 },
+      { amp: 14, fr: 0.02, spd: 2.2, col: "amber" as const, lw: 0.6, ph: 1.0 },
     ];
     function resize() {
       if (!c) return;
@@ -283,18 +283,32 @@ export function useHomeWaveCanvas(canvasRef: RefObject<HTMLCanvasElement | null>
       if (!ctx) return;
       ctx.clearRect(0, 0, W, H);
       t += 0.013;
+      const isLight = document.documentElement.dataset.theme === "light";
+      const baseY = isLight ? H / 2 : H * 0.82;
       waves.forEach((w) => {
-        [0.45, 0.08].forEach((alpha, gi) => {
+        const stroke = isLight
+          ? w.col === "green"
+            ? `rgba(${T.green},`
+            : w.col === "blue"
+              ? `rgba(${T.blue},`
+              : `rgba(${T.amber},`
+          : w.col === "green"
+            ? "rgba(39,252,115,"
+            : "rgba(255,255,255,";
+        const baseA = isLight ? 0.45 : w.col === "green" ? 0.48 : 0.2;
+        const glowA = isLight ? 0.08 : baseA * 0.2;
+        const amp = isLight ? w.amp : w.amp * 0.72;
+        [baseA, glowA].forEach((alpha, gi) => {
           ctx.beginPath();
           for (let x = 0; x <= W; x += gi ? 4 : 2) {
             const y =
-              H / 2 +
-              Math.sin(x * w.fr + t * w.spd + w.ph) * w.amp +
-              Math.sin(x * w.fr * 1.8 + t * w.spd * 0.55) * (w.amp * 0.35);
+              baseY +
+              Math.sin(x * w.fr + t * w.spd + w.ph) * amp +
+              Math.sin(x * w.fr * 1.8 + t * w.spd * 0.55) * (amp * 0.35);
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = w.col + alpha + ")";
+          ctx.strokeStyle = stroke + alpha + ")";
           ctx.lineWidth = gi ? w.lw * 7 : w.lw;
           ctx.stroke();
         });
@@ -406,12 +420,13 @@ export function useDataflowCanvas(
       color: string;
       alpha: number;
     }
+    const isLight = () => document.documentElement.dataset.theme === "light";
     const streams: Stream[] = Array.from({ length: 12 }, (_, i) => ({
       y: 40 + i * (section.offsetHeight / 12 || 50),
       x: Math.random() * canvas.width,
       speed: 1.5 + Math.random() * 3,
       len: 40 + Math.random() * 120,
-      color: Math.random() > 0.5 ? `${T.green}` : `${T.blue}`,
+      color: Math.random() > 0.5 ? "green" : "alt",
       alpha: 0.15 + Math.random() * 0.35,
     }));
 
@@ -420,11 +435,15 @@ export function useDataflowCanvas(
       if (!ctx || !canvas || !section) return;
       canvas.height = section.offsetHeight;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const light = isLight();
       streams.forEach((s) => {
+        const rgb =
+          s.color === "green" ? T.green : light ? T.blue : T.fg;
+        const alpha = light ? s.alpha : s.alpha * 0.65;
         const grad = ctx.createLinearGradient(s.x - s.len, s.y, s.x, s.y);
-        grad.addColorStop(0, `rgba(${s.color},0)`);
-        grad.addColorStop(0.6, `rgba(${s.color},${s.alpha})`);
-        grad.addColorStop(1, `rgba(${s.color},0)`);
+        grad.addColorStop(0, `rgba(${rgb},0)`);
+        grad.addColorStop(0.6, `rgba(${rgb},${alpha})`);
+        grad.addColorStop(1, `rgba(${rgb},0)`);
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.5;
         ctx.beginPath();

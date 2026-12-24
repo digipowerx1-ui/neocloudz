@@ -324,25 +324,56 @@ export function HomeBenchmark() {
 
 export function HomeRack() {
   const frontRef = useRef<HTMLDivElement>(null);
+  const visualRef = useRef<HTMLDivElement>(null);
   useRackSlots(frontRef);
+
+  function handleRackPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
+    const stage = visualRef.current;
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+    const ny = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+    stage.style.setProperty("--ry", `${(-24 + nx * 16).toFixed(2)}deg`);
+    stage.style.setProperty("--rx", `${(10 - ny * 10).toFixed(2)}deg`);
+  }
+
+  function handleRackPointerLeave() {
+    const stage = visualRef.current;
+    if (!stage) return;
+    stage.style.setProperty("--ry", "-24deg");
+    stage.style.setProperty("--rx", "10deg");
+  }
+
   return (
     <div className="rack-section-row">
-      <div className="rack-visual">
+      <div
+        className="rack-visual"
+        ref={visualRef}
+        onPointerMove={handleRackPointerMove}
+        onPointerLeave={handleRackPointerLeave}
+      >
+        <div className="rack-stage-meta" aria-hidden="true">
+          <span className="rack-stage-live">
+            <span className="rack-stage-dot" />
+            ONLINE · DEDICATED
+          </span>
+          <div className="rack-badge">GB200 NVL72</div>
+        </div>
         <div className="rack-body">
           <div className="rack-face rack-front" ref={frontRef} />
           <div className="rack-face rack-right" />
           <div className="rack-face rack-top" />
         </div>
-        <div className="rack-glow" />
-        <div className="rack-badge">H100 SXM5 × 8</div>
+        <div className="rack-floor" aria-hidden="true" />
+        <div className="rack-glow" aria-hidden="true" />
       </div>
       <div className="rack-content">
         <div className="hp-label">AI-Ready Infrastructure</div>
-        <div className="hp-h2" style={{ fontSize: "clamp(24px,2.5vw,38px)" }}>
+        <div className="hp-h2 rack-heading">
           NVL72 Rack.<br />
           <span className="g">Fully Dedicated.</span>
         </div>
-        <p className="hp-sub" style={{ fontSize: "15px", marginTop: "12px" }}>
+        <p className="hp-sub rack-copy">
           72 Grace Blackwell GPUs in one rack. 13.8 TB unified HBM3e memory pool.
           900 GB/s NVLink-C2C fabric. Zero multi-tenancy — every cycle is yours.
         </p>
@@ -350,18 +381,28 @@ export function HomeRack() {
           <div className="rack-stat">
             <div className="rack-stat-val g">72</div>
             <div className="rack-stat-lbl">GPUs / rack</div>
+            <div className="rack-stat-note">Grace Blackwell</div>
           </div>
           <div className="rack-stat">
-            <div className="rack-stat-val b">13.8TB</div>
-            <div className="rack-stat-lbl">unified mem</div>
+            <div className="rack-stat-val b">
+              13.8<span className="rack-stat-unit">TB</span>
+            </div>
+            <div className="rack-stat-lbl">Unified memory</div>
+            <div className="rack-stat-note">Coherent HBM3e pool</div>
           </div>
           <div className="rack-stat">
-            <div className="rack-stat-val a">900</div>
-            <div className="rack-stat-lbl">GB/s C2C BW</div>
+            <div className="rack-stat-val a">
+              900<span className="rack-stat-unit">GB/s</span>
+            </div>
+            <div className="rack-stat-lbl">NVLink-C2C BW</div>
+            <div className="rack-stat-note">CPU + GPU interconnect</div>
           </div>
           <div className="rack-stat">
-            <div className="rack-stat-val g">400G</div>
+            <div className="rack-stat-val g">
+              400<span className="rack-stat-unit">G</span>
+            </div>
             <div className="rack-stat-lbl">InfiniBand</div>
+            <div className="rack-stat-note">Non-blocking fabric</div>
           </div>
         </div>
       </div>

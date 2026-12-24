@@ -13,6 +13,8 @@ import {
   HomeStorage,
   HomeWhy,
 } from "./HomeSections";
+import "./homepage-system.css";
+import "./rack.css";
 
 export function HomeShell() {
   const rootRef = useRef<HTMLDivElement>(null);

@@ -1,7 +1,7 @@
-/* ── Homepage hero: centred headline + buttons over a flowing field of dots ──
+/* ── Homepage hero: centred headline + buttons over the hollow particle ring ──
+   Brand palette: #000000 (black), #27FC73 (neon green), #FFFFFF (white), #B5B5B5 (silver).
    Every class starts with nh- so nothing leaks into other sections. Rules are
-   scoped under .home-page so they outrank its `.home-page *` margin/padding reset.
-   The hero stays dark in both themes, as in the design. */
+   scoped under .home-page so they outrank its `.home-page *` margin/padding reset. */
 
 .home-page .nh-hero {
   position: relative;
@@ -10,44 +10,53 @@
   z-index: 1;
   overflow: hidden;
   isolation: isolate;
-  /* Fills the whole screen; the header overlaps the top padding. */
   display: flex;
   flex-direction: column;
   justify-content: center;
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 100px 32px 22vh;
-  background: #080c0a; /* same as the ring page, so there is no seam below the nav */
-  color: #f4f7f5;
+  padding: 112px 32px 10vh;
+  background: #000000;
+  color: #ffffff;
   font-family: 'Inter', sans-serif;
 }
 
-/* ── Dot field, edge to edge behind everything ── */
+/* ── Particle ring iframe, full viewport behind content ── */
 .home-page .nh-field {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-page .nh-field[data-ready] {
   opacity: 1;
 }
 
-/* The ring page takes the pointer itself: it parts around the cursor and ripples on click. */
-/* Starts below the nav, so the whole ring fits in the visible part of the hero. */
+/* Starts below the nav so the entire hollow ring frames the viewport cleanly. */
 .home-page .nh-ring {
   top: 64px;
   height: calc(100% - 64px);
   border: 0;
   pointer-events: auto;
   background: transparent;
+}
+
+/* Subtle readability scrim in the hollow centre + seamless top/bottom fade to pure black. */
+.home-page .nh-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 14%, transparent 86%, #000000 100%),
+    radial-gradient(ellipse 40% 34% at 50% 48%, rgba(0, 0, 0, 0.56) 0%, transparent 100%);
 }
 
 @media (max-width: 960px) {
@@ -63,6 +72,7 @@
   width: 100%;
   max-width: 980px;
   margin: 0 auto;
+  pointer-events: none;
 }
 
 /* ── Copy ── */
@@ -79,13 +89,13 @@
   gap: 10px;
   margin-bottom: 28px;
   padding: 7px 16px 7px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(181, 181, 181, 0.2);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(0, 0, 0, 0.5);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  color: rgba(244, 247, 245, 0.82);
+  letter-spacing: 0.018em;
+  color: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(8px);
 }
 
@@ -94,7 +104,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2dff7a;
+  background: #27fc73;
+  flex-shrink: 0;
 }
 
 .home-page .nh-eyebrow-dot::after {
@@ -102,35 +113,41 @@
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1px solid rgba(45, 255, 122, 0.6);
-  animation: nh-ping 2.4s ease-out infinite;
+  border: 1px solid rgba(39, 252, 115, 0.5);
+  animation: nh-ping 2.8s ease-out infinite;
 }
 
 .home-page .nh-title {
-  font-size: clamp(42px, 6vw, 88px);
+  font-size: clamp(42px, 6.2vw, 88px);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: #f4f7f5;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.home-page .nh-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.home-page .nh-line {
+  display: block;
 }
 
 .home-page .nh-accent {
-  color: #34f08b;
-  /* A slow light sweep across the accent line. */
-  background: linear-gradient(100deg, #2dff7a 0%, #3ee8a0 40%, #9dffc8 50%, #3ee8a0 60%, #2dff7a 100%);
-  background-size: 250% 100%;
-  animation: nh-sheen 8s ease-in-out infinite;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #27fc73;
 }
 
 .home-page .nh-lede {
-  margin-top: 26px;
-  max-width: 620px;
-  font-size: clamp(16px, 1.35vw, 20px);
-  line-height: 1.55;
-  color: rgba(244, 247, 245, 0.7);
+  margin-top: 24px;
+  max-width: 580px;
+  font-size: clamp(16px, 1.3vw, 19.5px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.008em;
+  color: rgba(255, 255, 255, 0.76);
 }
 
 /* ── Buttons ── */
@@ -139,7 +156,8 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-top: 40px;
+  margin-top: 38px;
+  pointer-events: auto;
 }
 
 .home-page .nh-btn {
@@ -153,52 +171,43 @@
   font: inherit;
   font-size: 15.5px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
 }
 
 .home-page .nh-btn-primary {
-  position: relative;
-  overflow: hidden;
   border: 0;
-  background: #34f08b;
-  color: #04130a;
-}
-
-.home-page .nh-btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
-  translate: -120% 0;
-  transition: translate 0.7s ease;
+  background: #27fc73;
+  color: #000000;
 }
 
 .home-page .nh-btn-primary:hover {
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
-.home-page .nh-btn-primary:hover::after {
-  translate: 120% 0;
-}
-
 .home-page .nh-btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
-  color: #f4f7f5;
+  border: 1px solid rgba(181, 181, 181, 0.28);
+  background: rgba(0, 0, 0, 0.44);
+  color: #ffffff;
   backdrop-filter: blur(8px);
 }
 
 .home-page .nh-btn-ghost:hover {
+  border-color: rgba(39, 252, 115, 0.65);
+  background: rgba(0, 0, 0, 0.6);
   transform: translateY(-1px);
-  border-color: rgba(45, 255, 122, 0.55);
-  color: #34f08b;
 }
 
 .home-page .nh-btn svg {
-  transition: transform 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-page .nh-btn:hover svg {
@@ -206,52 +215,100 @@
 }
 
 .home-page .nh-btn:focus-visible {
-  outline: 2px solid #2dff7a;
+  outline: 2px solid #27fc73;
   outline-offset: 3px;
 }
 
-/* ── Entrance ── */
-.home-page .nh-rise {
-  animation: nh-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* ── Choreographed entrance (~1.6s total, zero bounce) ── */
+.home-page .nh-enter {
+  animation-duration: 0.72s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
 }
 
-.home-page .nh-d1 { animation-delay: 0.1s; }
-.home-page .nh-d2 { animation-delay: 0.2s; }
-
-@keyframes nh-rise {
-  from { opacity: 0; translate: 0 22px; }
-  to { opacity: 1; translate: none; }
+.home-page .nh-e1 {
+  animation-name: nh-fade-up-soft;
+  animation-delay: 0.08s;
 }
 
-@keyframes nh-sheen {
-  0%, 100% { background-position: 100% 0; }
-  50% { background-position: 0% 0; }
+.home-page .nh-e2 {
+  animation-name: nh-line-reveal;
+  animation-duration: 0.78s;
+  animation-delay: 0.22s;
+}
+
+.home-page .nh-e3 {
+  animation-name: nh-line-reveal;
+  animation-duration: 0.8s;
+  animation-delay: 0.36s;
+}
+
+.home-page .nh-e4 {
+  animation-name: nh-fade-up-soft;
+  animation-delay: 0.56s;
+}
+
+.home-page .nh-e5 {
+  animation-name: nh-fade-up-soft;
+  animation-duration: 0.68s;
+  animation-delay: 0.78s;
+}
+
+.home-page .nh-e6 {
+  animation-name: nh-fade-up-soft;
+  animation-duration: 0.68s;
+  animation-delay: 0.9s;
+}
+
+@keyframes nh-fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nh-line-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes nh-ping {
-  from { opacity: 0.9; transform: scale(0.5); }
-  to { opacity: 0; transform: scale(1.6); }
+  from { opacity: 0.75; transform: scale(0.55); }
+  to { opacity: 0; transform: scale(1.55); }
 }
 
 /* ── Responsive ── */
 @media (max-width: 960px) {
-  .home-page .nh-hero { padding: 104px 22px 18vh; }
+  .home-page .nh-hero { padding: 104px 22px 12vh; }
 }
 
 @media (max-width: 600px) {
-  .home-page .nh-hero { padding: 92px 16px 16vh; }
-  .home-page .nh-eyebrow { font-size: 12px; }
-  .home-page .nh-actions { width: 100%; }
+  .home-page .nh-hero { padding: 92px 16px 10vh; }
+  .home-page .nh-eyebrow { font-size: 12px; margin-bottom: 22px; }
+  .home-page .nh-lede { margin-top: 20px; }
+  .home-page .nh-actions { width: 100%; margin-top: 32px; }
   .home-page .nh-btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-page .nh-rise,
-  .home-page .nh-accent,
+  .home-page .nh-enter,
   .home-page .nh-eyebrow-dot::after {
     animation: none;
   }
 
-  .home-page .nh-field { transition: none; }
-  .home-page .nh-btn-primary::after { display: none; }
+  .home-page .nh-field,
+  .home-page .nh-btn,
+  .home-page .nh-btn svg {
+    transition: none;
+  }
 }
